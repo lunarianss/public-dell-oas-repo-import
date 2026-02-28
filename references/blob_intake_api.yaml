@@ -1,0 +1,77 @@
+openapi: 3.0.0
+info:
+  title: New Collection
+  version: 1.0.0
+servers:
+  - url: https://csgdtm-svc-agent-uat.dell.com
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+paths:
+  /blobintake/api/v1/payload:
+    post:
+      tags:
+        - default
+      summary: BlobIntake
+      requestBody:
+        content:
+          '*/*':
+            schema:
+              type: string
+              example: '"TestBlobIntake"'
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: SID
+          in: header
+          schema:
+            type: integer
+          example: '2100'
+        - name: SVID
+          in: header
+          schema:
+            type: integer
+          example: '1'
+        - name: PID
+          in: header
+          schema:
+            type: integer
+          example: '10'
+        - name: APPID
+          in: header
+          schema:
+            type: string
+          example: 6922A519-8459-4C57-9C09-613DF9EB4599
+        - name: Correlation-ID
+          in: header
+          schema:
+            type: string
+          example: b115f511-9360-4c9d-b041-1cb84c68c0dc
+        - name: FNAME
+          in: header
+          schema:
+            type: string
+          example: testing.txt
+        - name: AuthType
+          in: header
+          schema:
+            type: string
+          example: CertAuth
+        - name: SAN
+          in: header
+          schema:
+            type: string
+          example: Excalibur
+        - name: DCID
+          in: header
+          schema:
+            type: integer
+          example: '1'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+

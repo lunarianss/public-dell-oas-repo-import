@@ -1,0 +1,1941 @@
+components:
+  parameters:
+    X-Amz-Algorithm:
+      in: header
+      name: X-Amz-Algorithm
+      required: false
+      schema:
+        type: string
+    X-Amz-Content-Sha256:
+      in: header
+      name: X-Amz-Content-Sha256
+      required: false
+      schema:
+        type: string
+    X-Amz-Credential:
+      in: header
+      name: X-Amz-Credential
+      required: false
+      schema:
+        type: string
+    X-Amz-Date:
+      in: header
+      name: X-Amz-Date
+      required: false
+      schema:
+        type: string
+    X-Amz-Security-Token:
+      in: header
+      name: X-Amz-Security-Token
+      required: false
+      schema:
+        type: string
+    X-Amz-Signature:
+      in: header
+      name: X-Amz-Signature
+      required: false
+      schema:
+        type: string
+    X-Amz-SignedHeaders:
+      in: header
+      name: X-Amz-SignedHeaders
+      required: false
+      schema:
+        type: string
+  schemas:
+    AccessDeniedException: {}
+    Arn:
+      maxLength: 2048
+      minLength: 1
+      pattern: ^arn:aws:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$
+      type: string
+    ClientAssociationMetadata:
+      additionalProperties:
+        $ref: '#/components/schemas/NonBlankString'
+      type: object
+    ClientId:
+      maxLength: 255
+      minLength: 1
+      pattern: .*
+      type: string
+    CreateDataIntegrationRequest:
+      properties:
+        ClientToken:
+          allOf:
+          - $ref: '#/components/schemas/IdempotencyToken'
+          - description: A unique, case-sensitive identifier that you provide to ensure
+              the idempotency of the request. If not provided, the Amazon Web Services
+              SDK populates this field. For more information about idempotency, see
+              <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making
+              retries safe with idempotent APIs</a>.
+        Description:
+          allOf:
+          - $ref: '#/components/schemas/Description'
+          - description: A description of the DataIntegration.
+        FileConfiguration:
+          allOf:
+          - $ref: '#/components/schemas/FileConfiguration'
+          - description: The configuration for what files should be pulled from the
+              source.
+        KmsKey:
+          allOf:
+          - $ref: '#/components/schemas/NonBlankString'
+          - description: The KMS key for the DataIntegration.
+        Name:
+          allOf:
+          - $ref: '#/components/schemas/Name'
+          - description: The name of the DataIntegration.
+        ObjectConfiguration:
+          allOf:
+          - $ref: '#/components/schemas/ObjectConfiguration'
+          - description: The configuration for what data should be pulled from the
+              source.
+        ScheduleConfig:
+          allOf:
+          - $ref: '#/components/schemas/ScheduleConfiguration'
+          - description: The name of the data and how often it should be pulled from
+              the source.
+        SourceURI:
+          allOf:
+          - $ref: '#/components/schemas/SourceURI'
+          - description: The URI of the data source.
+        Tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: 'The tags used to organize, track, or control access for
+              this resource. For example, { "tags": {"key1":"value1", "key2":"value2"}
+              }.'
+      required:
+      - Name
+      - KmsKey
+      - SourceURI
+      - ScheduleConfig
+      title: CreateDataIntegrationRequest
+      type: object
+    CreateDataIntegrationResponse:
+      properties:
+        Arn:
+          allOf:
+          - $ref: '#/components/schemas/Arn'
+          - description: The Amazon Resource Name (ARN)
+        ClientToken:
+          allOf:
+          - $ref: '#/components/schemas/IdempotencyToken'
+          - description: A unique, case-sensitive identifier that you provide to ensure
+              the idempotency of the request. If not provided, the Amazon Web Services
+              SDK populates this field. For more information about idempotency, see
+              <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making
+              retries safe with idempotent APIs</a>.
+        Description:
+          allOf:
+          - $ref: '#/components/schemas/Description'
+          - description: A description of the DataIntegration.
+        FileConfiguration:
+          allOf:
+          - $ref: '#/components/schemas/FileConfiguration'
+          - description: The configuration for what files should be pulled from the
+              source.
+        Id:
+          allOf:
+          - $ref: '#/components/schemas/UUID'
+          - description: A unique identifier.
+        KmsKey:
+          allOf:
+          - $ref: '#/components/schemas/NonBlankString'
+          - description: The KMS key for the DataIntegration.
+        Name:
+          allOf:
+          - $ref: '#/components/schemas/Name'
+          - description: The name of the DataIntegration.
+        ObjectConfiguration:
+          allOf:
+          - $ref: '#/components/schemas/ObjectConfiguration'
+          - description: The configuration for what data should be pulled from the
+              source.
+        ScheduleConfiguration:
+          allOf:
+          - $ref: '#/components/schemas/ScheduleConfiguration'
+          - description: The name of the data and how often it should be pulled from
+              the source.
+        SourceURI:
+          allOf:
+          - $ref: '#/components/schemas/SourceURI'
+          - description: The URI of the data source.
+        Tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: 'The tags used to organize, track, or control access for
+              this resource. For example, { "tags": {"key1":"value1", "key2":"value2"}
+              }.'
+      type: object
+    CreateEventIntegrationRequest:
+      properties:
+        ClientToken:
+          allOf:
+          - $ref: '#/components/schemas/IdempotencyToken'
+          - description: A unique, case-sensitive identifier that you provide to ensure
+              the idempotency of the request. If not provided, the Amazon Web Services
+              SDK populates this field. For more information about idempotency, see
+              <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making
+              retries safe with idempotent APIs</a>.
+        Description:
+          allOf:
+          - $ref: '#/components/schemas/Description'
+          - description: The description of the event integration.
+        EventBridgeBus:
+          allOf:
+          - $ref: '#/components/schemas/EventBridgeBus'
+          - description: The EventBridge bus.
+        EventFilter:
+          allOf:
+          - $ref: '#/components/schemas/EventFilter'
+          - description: The event filter.
+        Name:
+          allOf:
+          - $ref: '#/components/schemas/Name'
+          - description: The name of the event integration.
+        Tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: 'The tags used to organize, track, or control access for
+              this resource. For example, { "tags": {"key1":"value1", "key2":"value2"}
+              }.'
+      required:
+      - Name
+      - EventFilter
+      - EventBridgeBus
+      title: CreateEventIntegrationRequest
+      type: object
+    CreateEventIntegrationResponse:
+      properties:
+        EventIntegrationArn:
+          allOf:
+          - $ref: '#/components/schemas/Arn'
+          - description: 'The Amazon Resource Name (ARN) of the event integration. '
+      type: object
+    DataIntegrationAssociationSummary:
+      description: Summary information about the DataIntegration association.
+      properties:
+        ClientId:
+          allOf:
+          - $ref: '#/components/schemas/ClientId'
+          - description: The identifier for the client that is associated with the
+              DataIntegration association.
+        DataIntegrationArn:
+          allOf:
+          - $ref: '#/components/schemas/Arn'
+          - description: The Amazon Resource Name (ARN) of the DataIntegration.
+        DataIntegrationAssociationArn:
+          allOf:
+          - $ref: '#/components/schemas/Arn'
+          - description: The Amazon Resource Name (ARN) of the DataIntegration association.
+      type: object
+    DataIntegrationAssociationsList:
+      items:
+        $ref: '#/components/schemas/DataIntegrationAssociationSummary'
+      maxItems: 50
+      minItems: 1
+      type: array
+    DataIntegrationSummary:
+      description: Summary information about the DataIntegration.
+      properties:
+        Arn:
+          allOf:
+          - $ref: '#/components/schemas/Arn'
+          - description: The Amazon Resource Name (ARN) of the DataIntegration.
+        Name:
+          allOf:
+          - $ref: '#/components/schemas/Name'
+          - description: The name of the DataIntegration.
+        SourceURI:
+          allOf:
+          - $ref: '#/components/schemas/SourceURI'
+          - description: The URI of the data source.
+      type: object
+    DataIntegrationsList:
+      items:
+        $ref: '#/components/schemas/DataIntegrationSummary'
+      maxItems: 50
+      minItems: 1
+      type: array
+    DeleteDataIntegrationRequest:
+      properties: {}
+      title: DeleteDataIntegrationRequest
+      type: object
+    DeleteDataIntegrationResponse:
+      properties: {}
+      type: object
+    DeleteEventIntegrationRequest:
+      properties: {}
+      title: DeleteEventIntegrationRequest
+      type: object
+    DeleteEventIntegrationResponse:
+      properties: {}
+      type: object
+    Description:
+      maxLength: 1000
+      minLength: 1
+      pattern: .*
+      type: string
+    DuplicateResourceException: {}
+    EventBridgeBus:
+      maxLength: 255
+      minLength: 1
+      pattern: ^[a-zA-Z0-9\/\._\-]+$
+      type: string
+    EventBridgeRuleName:
+      maxLength: 2048
+      minLength: 1
+      pattern: ^[a-zA-Z0-9\/\._\-]+$
+      type: string
+    EventFilter:
+      description: The event filter.
+      properties:
+        Source:
+          allOf:
+          - $ref: '#/components/schemas/Source'
+          - description: The source of the events.
+      required:
+      - Source
+      type: object
+    EventIntegration:
+      description: The event integration.
+      properties:
+        Description:
+          allOf:
+          - $ref: '#/components/schemas/Description'
+          - description: The event integration description.
+        EventBridgeBus:
+          allOf:
+          - $ref: '#/components/schemas/EventBridgeBus'
+          - description: The Amazon EventBridge bus for the event integration.
+        EventFilter:
+          allOf:
+          - $ref: '#/components/schemas/EventFilter'
+          - description: The event integration filter.
+        EventIntegrationArn:
+          allOf:
+          - $ref: '#/components/schemas/Arn'
+          - description: The Amazon Resource Name (ARN) of the event integration.
+        Name:
+          allOf:
+          - $ref: '#/components/schemas/Name'
+          - description: The name of the event integration.
+        Tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: 'The tags used to organize, track, or control access for
+              this resource. For example, { "tags": {"key1":"value1", "key2":"value2"}
+              }.'
+      type: object
+    EventIntegrationAssociation:
+      description: The event integration association.
+      properties:
+        ClientAssociationMetadata:
+          allOf:
+          - $ref: '#/components/schemas/ClientAssociationMetadata'
+          - description: The metadata associated with the client.
+        ClientId:
+          allOf:
+          - $ref: '#/components/schemas/ClientId'
+          - description: The identifier for the client that is associated with the
+              event integration.
+        EventBridgeRuleName:
+          allOf:
+          - $ref: '#/components/schemas/EventBridgeRuleName'
+          - description: The name of the EventBridge rule.
+        EventIntegrationAssociationArn:
+          allOf:
+          - $ref: '#/components/schemas/Arn'
+          - description: The Amazon Resource Name (ARN) for the event integration
+              association.
+        EventIntegrationAssociationId:
+          allOf:
+          - $ref: '#/components/schemas/UUID'
+          - description: The identifier for the event integration association.
+        EventIntegrationName:
+          allOf:
+          - $ref: '#/components/schemas/Name'
+          - description: The name of the event integration.
+      type: object
+    EventIntegrationAssociationsList:
+      items:
+        $ref: '#/components/schemas/EventIntegrationAssociation'
+      maxItems: 50
+      minItems: 1
+      type: array
+    EventIntegrationsList:
+      items:
+        $ref: '#/components/schemas/EventIntegration'
+      maxItems: 50
+      minItems: 1
+      type: array
+    Fields:
+      maxLength: 255
+      minLength: 1
+      pattern: ^[a-zA-Z0-9\/\._\-]+$
+      type: string
+    FieldsList:
+      items:
+        $ref: '#/components/schemas/Fields'
+      maxItems: 2048
+      minItems: 1
+      type: array
+    FieldsMap:
+      additionalProperties:
+        $ref: '#/components/schemas/FieldsList'
+      type: object
+    FileConfiguration:
+      description: The configuration for what files should be pulled from the source.
+      properties:
+        Filters:
+          allOf:
+          - $ref: '#/components/schemas/FieldsMap'
+          - description: Restrictions for what files should be pulled from the source.
+        Folders:
+          allOf:
+          - $ref: '#/components/schemas/FolderList'
+          - description: Identifiers for the source folders to pull all files from
+              recursively.
+      required:
+      - Folders
+      type: object
+    FolderList:
+      items:
+        $ref: '#/components/schemas/NonBlankLongString'
+      maxItems: 10
+      minItems: 1
+      type: array
+    GetDataIntegrationRequest:
+      properties: {}
+      title: GetDataIntegrationRequest
+      type: object
+    GetDataIntegrationResponse:
+      properties:
+        Arn:
+          allOf:
+          - $ref: '#/components/schemas/Arn'
+          - description: The Amazon Resource Name (ARN) for the DataIntegration.
+        Description:
+          allOf:
+          - $ref: '#/components/schemas/Description'
+          - description: The KMS key for the DataIntegration.
+        FileConfiguration:
+          allOf:
+          - $ref: '#/components/schemas/FileConfiguration'
+          - description: The configuration for what files should be pulled from the
+              source.
+        Id:
+          allOf:
+          - $ref: '#/components/schemas/UUID'
+          - description: A unique identifier.
+        KmsKey:
+          allOf:
+          - $ref: '#/components/schemas/NonBlankString'
+          - description: The KMS key for the DataIntegration.
+        Name:
+          allOf:
+          - $ref: '#/components/schemas/Name'
+          - description: The name of the DataIntegration.
+        ObjectConfiguration:
+          allOf:
+          - $ref: '#/components/schemas/ObjectConfiguration'
+          - description: The configuration for what data should be pulled from the
+              source.
+        ScheduleConfiguration:
+          allOf:
+          - $ref: '#/components/schemas/ScheduleConfiguration'
+          - description: The name of the data and how often it should be pulled from
+              the source.
+        SourceURI:
+          allOf:
+          - $ref: '#/components/schemas/SourceURI'
+          - description: The URI of the data source.
+        Tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: 'The tags used to organize, track, or control access for
+              this resource. For example, { "tags": {"key1":"value1", "key2":"value2"}
+              }.'
+      type: object
+    GetEventIntegrationRequest:
+      properties: {}
+      title: GetEventIntegrationRequest
+      type: object
+    GetEventIntegrationResponse:
+      properties:
+        Description:
+          allOf:
+          - $ref: '#/components/schemas/Description'
+          - description: The description of the event integration.
+        EventBridgeBus:
+          allOf:
+          - $ref: '#/components/schemas/EventBridgeBus'
+          - description: The EventBridge bus.
+        EventFilter:
+          allOf:
+          - $ref: '#/components/schemas/EventFilter'
+          - description: The event filter.
+        EventIntegrationArn:
+          allOf:
+          - $ref: '#/components/schemas/Arn'
+          - description: The Amazon Resource Name (ARN) for the event integration.
+        Name:
+          allOf:
+          - $ref: '#/components/schemas/Name'
+          - description: 'The name of the event integration. '
+        Tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: 'The tags used to organize, track, or control access for
+              this resource. For example, { "tags": {"key1":"value1", "key2":"value2"}
+              }.'
+      type: object
+    IdempotencyToken:
+      maxLength: 2048
+      minLength: 1
+      pattern: .*
+      type: string
+    Identifier:
+      maxLength: 255
+      minLength: 1
+      pattern: .*\S.*
+      type: string
+    InternalServiceError: {}
+    InvalidRequestException: {}
+    ListDataIntegrationAssociationsRequest:
+      properties: {}
+      title: ListDataIntegrationAssociationsRequest
+      type: object
+    ListDataIntegrationAssociationsResponse:
+      properties:
+        DataIntegrationAssociations:
+          allOf:
+          - $ref: '#/components/schemas/DataIntegrationAssociationsList'
+          - description: The Amazon Resource Name (ARN) and unique ID of the DataIntegration
+              association.
+        NextToken:
+          allOf:
+          - $ref: '#/components/schemas/NextToken'
+          - description: If there are additional results, this is the token for the
+              next set of results.
+      type: object
+    ListDataIntegrationsRequest:
+      properties: {}
+      title: ListDataIntegrationsRequest
+      type: object
+    ListDataIntegrationsResponse:
+      properties:
+        DataIntegrations:
+          allOf:
+          - $ref: '#/components/schemas/DataIntegrationsList'
+          - description: The DataIntegrations associated with this account.
+        NextToken:
+          allOf:
+          - $ref: '#/components/schemas/NextToken'
+          - description: If there are additional results, this is the token for the
+              next set of results.
+      type: object
+    ListEventIntegrationAssociationsRequest:
+      properties: {}
+      title: ListEventIntegrationAssociationsRequest
+      type: object
+    ListEventIntegrationAssociationsResponse:
+      properties:
+        EventIntegrationAssociations:
+          allOf:
+          - $ref: '#/components/schemas/EventIntegrationAssociationsList'
+          - description: The event integration associations.
+        NextToken:
+          allOf:
+          - $ref: '#/components/schemas/NextToken'
+          - description: If there are additional results, this is the token for the
+              next set of results.
+      type: object
+    ListEventIntegrationsRequest:
+      properties: {}
+      title: ListEventIntegrationsRequest
+      type: object
+    ListEventIntegrationsResponse:
+      properties:
+        EventIntegrations:
+          allOf:
+          - $ref: '#/components/schemas/EventIntegrationsList'
+          - description: The event integrations.
+        NextToken:
+          allOf:
+          - $ref: '#/components/schemas/NextToken'
+          - description: If there are additional results, this is the token for the
+              next set of results.
+      type: object
+    ListTagsForResourceRequest:
+      properties: {}
+      title: ListTagsForResourceRequest
+      type: object
+    ListTagsForResourceResponse:
+      properties:
+        tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: Information about the tags.
+      type: object
+    MaxResults:
+      maximum: 50
+      minimum: 1
+      type: integer
+    Name:
+      maxLength: 255
+      minLength: 1
+      pattern: ^[a-zA-Z0-9\/\._\-]+$
+      type: string
+    NextToken:
+      maxLength: 1000
+      minLength: 1
+      pattern: .*
+      type: string
+    NonBlankLongString:
+      maxLength: 200
+      minLength: 1
+      pattern: .*\S.*
+      type: string
+    NonBlankString:
+      maxLength: 255
+      minLength: 1
+      pattern: .*\S.*
+      type: string
+    Object:
+      maxLength: 255
+      minLength: 1
+      pattern: ^[a-zA-Z0-9\/\._\-]+$
+      type: string
+    ObjectConfiguration:
+      additionalProperties:
+        $ref: '#/components/schemas/FieldsMap'
+      description: The configuration for what data should be pulled from the source.
+      type: object
+    ResourceNotFoundException: {}
+    ResourceQuotaExceededException: {}
+    ScheduleConfiguration:
+      description: The name of the data and how often it should be pulled from the
+        source.
+      properties:
+        FirstExecutionFrom:
+          allOf:
+          - $ref: '#/components/schemas/NonBlankString'
+          - description: The start date for objects to import in the first flow run
+              as an Unix/epoch timestamp in milliseconds or in ISO-8601 format.
+        Object:
+          allOf:
+          - $ref: '#/components/schemas/Object'
+          - description: The name of the object to pull from the data source.
+        ScheduleExpression:
+          allOf:
+          - $ref: '#/components/schemas/NonBlankString'
+          - description: How often the data should be pulled from data source.
+      required:
+      - ScheduleExpression
+      type: object
+    Source:
+      maxLength: 256
+      minLength: 1
+      pattern: ^aws\.partner\/.*$
+      type: string
+    SourceURI:
+      maxLength: 1000
+      minLength: 1
+      pattern: ^(\w+\:\/\/[\w.-]+[\w/!@#+=.-]+$)|(\w+\:\/\/[\w.-]+[\w/!@#+=.-]+[\w/!@#+=.-]+[\w/!@#+=.,-]+$)
+      type: string
+    TagKey:
+      maxLength: 128
+      minLength: 1
+      pattern: ^(?!aws:)[a-zA-Z+-=._:/]+$
+      type: string
+    TagKeyList:
+      items:
+        $ref: '#/components/schemas/TagKey'
+      maxItems: 200
+      minItems: 1
+      type: array
+    TagMap:
+      additionalProperties:
+        $ref: '#/components/schemas/TagValue'
+      maxProperties: 200
+      minProperties: 1
+      type: object
+    TagResourceRequest:
+      properties:
+        tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: 'The tags used to organize, track, or control access for
+              this resource. For example, { "tags": {"key1":"value1", "key2":"value2"}
+              }.'
+      required:
+      - tags
+      title: TagResourceRequest
+      type: object
+    TagResourceResponse:
+      properties: {}
+      type: object
+    TagValue:
+      maxLength: 256
+      type: string
+    ThrottlingException: {}
+    UUID:
+      pattern: '[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}'
+      type: string
+    UntagResourceRequest:
+      properties: {}
+      title: UntagResourceRequest
+      type: object
+    UntagResourceResponse:
+      properties: {}
+      type: object
+    UpdateDataIntegrationRequest:
+      properties:
+        Description:
+          allOf:
+          - $ref: '#/components/schemas/Description'
+          - description: A description of the DataIntegration.
+        Name:
+          allOf:
+          - $ref: '#/components/schemas/Name'
+          - description: The name of the DataIntegration.
+      title: UpdateDataIntegrationRequest
+      type: object
+    UpdateDataIntegrationResponse:
+      properties: {}
+      type: object
+    UpdateEventIntegrationRequest:
+      properties:
+        Description:
+          allOf:
+          - $ref: '#/components/schemas/Description'
+          - description: The description of the event inegration.
+      title: UpdateEventIntegrationRequest
+      type: object
+    UpdateEventIntegrationResponse:
+      properties: {}
+      type: object
+  securitySchemes:
+    hmac:
+      description: Amazon Signature authorization v4
+      in: header
+      name: Authorization
+      type: apiKey
+      x-amazon-apigateway-authtype: awsSigv4
+externalDocs:
+  description: Amazon Web Services documentation
+  url: https://docs.aws.amazon.com/app-integrations/
+info:
+  contact:
+    email: mike.ralphson@gmail.com
+    name: Mike Ralphson
+    url: https://github.com/mermade/aws2openapi
+    x-twitter: PermittedSoc
+  description: <p>The Amazon AppIntegrations service enables you to configure and
+    reuse connections to external applications.</p> <p>For information about how you
+    can use external applications with Amazon Connect, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/crm.html">Set
+    up pre-built integrations</a> and <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-wisdom.html">Deliver
+    information to agents using Amazon Connect Wisdom</a> in the <i>Amazon Connect
+    Administrator Guide</i>.</p>
+  license:
+    name: Apache 2.0 License
+    url: http://www.apache.org/licenses/
+  termsOfService: https://aws.amazon.com/service-terms/
+  title: Amazon AppIntegrations Service
+  version: '2020-07-29'
+  x-apiClientRegistration:
+    url: https://portal.aws.amazon.com/gp/aws/developer/registration/index.html?nc2=h_ct
+  x-apisguru-categories:
+  - cloud
+  x-aws-signingName: app-integrations
+  x-logo:
+    backgroundColor: '#FFFFFF'
+    url: https://api.apis.guru/v2/cache/logo/https_twitter.com_awscloud_profile_image.png
+  x-origin:
+  - contentType: application/json
+    converter:
+      url: https://github.com/mermade/aws2openapi
+      version: 1.0.0
+    url: https://raw.githubusercontent.com/aws/aws-sdk-js/master/apis/appintegrations-2020-07-29.normal.json
+    x-apisguru-driver: external
+  x-preferred: true
+  x-providerName: amazonaws.com
+  x-release: v4
+  x-serviceName: appintegrations
+openapi: 3.0.0
+paths:
+  /dataIntegrations:
+    get:
+      description: <p>Returns a paginated list of DataIntegrations in the account.</p>
+        <note> <p>You cannot create a DataIntegration association for a DataIntegration
+        that has been previously associated. Use a different DataIntegration, or recreate
+        the DataIntegration using the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a>
+        API.</p> </note>
+      operationId: ListDataIntegrations
+      parameters:
+      - description: The token for the next set of results. Use the value returned
+          in the previous response in the next request to retrieve the next set of
+          results.
+        in: query
+        name: nextToken
+        required: false
+        schema:
+          maxLength: 1000
+          minLength: 1
+          pattern: .*
+          type: string
+      - description: The maximum number of results to return per page.
+        in: query
+        name: maxResults
+        required: false
+        schema:
+          maximum: 50
+          minimum: 1
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListDataIntegrationsResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    post:
+      description: <p>Creates and persists a DataIntegration resource.</p> <note>
+        <p>You cannot create a DataIntegration association for a DataIntegration that
+        has been previously associated. Use a different DataIntegration, or recreate
+        the DataIntegration using the <code>CreateDataIntegration</code> API.</p>
+        </note>
+      operationId: CreateDataIntegration
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                ClientToken:
+                  description: A unique, case-sensitive identifier that you provide
+                    to ensure the idempotency of the request. If not provided, the
+                    Amazon Web Services SDK populates this field. For more information
+                    about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making
+                    retries safe with idempotent APIs</a>.
+                  maxLength: 2048
+                  minLength: 1
+                  pattern: .*
+                  type: string
+                Description:
+                  description: A description of the DataIntegration.
+                  maxLength: 1000
+                  minLength: 1
+                  pattern: .*
+                  type: string
+                FileConfiguration:
+                  description: The configuration for what files should be pulled from
+                    the source.
+                  properties:
+                    Filters:
+                      allOf:
+                      - $ref: '#/components/schemas/FieldsMap'
+                      - description: Restrictions for what files should be pulled
+                          from the source.
+                    Folders:
+                      allOf:
+                      - $ref: '#/components/schemas/FolderList'
+                      - description: Identifiers for the source folders to pull all
+                          files from recursively.
+                  type: object
+                KmsKey:
+                  description: The KMS key for the DataIntegration.
+                  maxLength: 255
+                  minLength: 1
+                  pattern: .*\S.*
+                  type: string
+                Name:
+                  description: The name of the DataIntegration.
+                  maxLength: 255
+                  minLength: 1
+                  pattern: ^[a-zA-Z0-9\/\._\-]+$
+                  type: string
+                ObjectConfiguration:
+                  additionalProperties:
+                    $ref: '#/components/schemas/FieldsMap'
+                  description: The configuration for what data should be pulled from
+                    the source.
+                  type: object
+                ScheduleConfig:
+                  description: The name of the data and how often it should be pulled
+                    from the source.
+                  properties:
+                    FirstExecutionFrom:
+                      allOf:
+                      - $ref: '#/components/schemas/NonBlankString'
+                      - description: The start date for objects to import in the first
+                          flow run as an Unix/epoch timestamp in milliseconds or in
+                          ISO-8601 format.
+                    Object:
+                      allOf:
+                      - $ref: '#/components/schemas/Object'
+                      - description: The name of the object to pull from the data
+                          source.
+                    ScheduleExpression:
+                      allOf:
+                      - $ref: '#/components/schemas/NonBlankString'
+                      - description: How often the data should be pulled from data
+                          source.
+                  type: object
+                SourceURI:
+                  description: The URI of the data source.
+                  maxLength: 1000
+                  minLength: 1
+                  pattern: ^(\w+\:\/\/[\w.-]+[\w/!@#+=.-]+$)|(\w+\:\/\/[\w.-]+[\w/!@#+=.-]+[\w/!@#+=.-]+[\w/!@#+=.,-]+$)
+                  type: string
+                Tags:
+                  additionalProperties:
+                    $ref: '#/components/schemas/TagValue'
+                  description: 'The tags used to organize, track, or control access
+                    for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"}
+                    }.'
+                  maxProperties: 200
+                  minProperties: 1
+                  type: object
+              required:
+              - Name
+              - KmsKey
+              - SourceURI
+              - ScheduleConfig
+              type: object
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateDataIntegrationResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceQuotaExceededException'
+          description: ResourceQuotaExceededException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DuplicateResourceException'
+          description: DuplicateResourceException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '485':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+  /dataIntegrations/{Identifier}:
+    delete:
+      description: <p>Deletes the DataIntegration. Only DataIntegrations that don't
+        have any DataIntegrationAssociations can be deleted. Deleting a DataIntegration
+        also deletes the underlying Amazon AppFlow flow and service linked role. </p>
+        <note> <p>You cannot create a DataIntegration association for a DataIntegration
+        that has been previously associated. Use a different DataIntegration, or recreate
+        the DataIntegration using the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a>
+        API.</p> </note>
+      operationId: DeleteDataIntegration
+      parameters:
+      - description: A unique identifier for the DataIntegration.
+        in: path
+        name: Identifier
+        required: true
+        schema:
+          maxLength: 255
+          minLength: 1
+          pattern: .*\S.*
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteDataIntegrationResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+    get:
+      description: <p>Returns information about the DataIntegration.</p> <note> <p>You
+        cannot create a DataIntegration association for a DataIntegration that has
+        been previously associated. Use a different DataIntegration, or recreate the
+        DataIntegration using the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a>
+        API.</p> </note>
+      operationId: GetDataIntegration
+      parameters:
+      - description: A unique identifier.
+        in: path
+        name: Identifier
+        required: true
+        schema:
+          maxLength: 255
+          minLength: 1
+          pattern: .*\S.*
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetDataIntegrationResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    patch:
+      description: <p>Updates the description of a DataIntegration.</p> <note> <p>You
+        cannot create a DataIntegration association for a DataIntegration that has
+        been previously associated. Use a different DataIntegration, or recreate the
+        DataIntegration using the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a>
+        API.</p> </note>
+      operationId: UpdateDataIntegration
+      parameters:
+      - description: A unique identifier for the DataIntegration.
+        in: path
+        name: Identifier
+        required: true
+        schema:
+          maxLength: 255
+          minLength: 1
+          pattern: .*\S.*
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                Description:
+                  description: A description of the DataIntegration.
+                  maxLength: 1000
+                  minLength: 1
+                  pattern: .*
+                  type: string
+                Name:
+                  description: The name of the DataIntegration.
+                  maxLength: 255
+                  minLength: 1
+                  pattern: ^[a-zA-Z0-9\/\._\-]+$
+                  type: string
+              type: object
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateDataIntegrationResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+  /dataIntegrations/{Identifier}/associations:
+    get:
+      description: <p>Returns a paginated list of DataIntegration associations in
+        the account.</p> <note> <p>You cannot create a DataIntegration association
+        for a DataIntegration that has been previously associated. Use a different
+        DataIntegration, or recreate the DataIntegration using the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a>
+        API.</p> </note>
+      operationId: ListDataIntegrationAssociations
+      parameters:
+      - description: A unique identifier for the DataIntegration.
+        in: path
+        name: Identifier
+        required: true
+        schema:
+          maxLength: 255
+          minLength: 1
+          pattern: .*\S.*
+          type: string
+      - description: The token for the next set of results. Use the value returned
+          in the previous response in the next request to retrieve the next set of
+          results.
+        in: query
+        name: nextToken
+        required: false
+        schema:
+          maxLength: 1000
+          minLength: 1
+          pattern: .*
+          type: string
+      - description: The maximum number of results to return per page.
+        in: query
+        name: maxResults
+        required: false
+        schema:
+          maximum: 50
+          minimum: 1
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListDataIntegrationAssociationsResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+  /eventIntegrations:
+    get:
+      description: Returns a paginated list of event integrations in the account.
+      operationId: ListEventIntegrations
+      parameters:
+      - description: The token for the next set of results. Use the value returned
+          in the previous response in the next request to retrieve the next set of
+          results.
+        in: query
+        name: nextToken
+        required: false
+        schema:
+          maxLength: 1000
+          minLength: 1
+          pattern: .*
+          type: string
+      - description: The maximum number of results to return per page.
+        in: query
+        name: maxResults
+        required: false
+        schema:
+          maximum: 50
+          minimum: 1
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListEventIntegrationsResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    post:
+      description: Creates an EventIntegration, given a specified name, description,
+        and a reference to an Amazon EventBridge bus in your account and a partner
+        event source that pushes events to that bus. No objects are created in the
+        your account, only metadata that is persisted on the EventIntegration control
+        plane.
+      operationId: CreateEventIntegration
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                ClientToken:
+                  description: A unique, case-sensitive identifier that you provide
+                    to ensure the idempotency of the request. If not provided, the
+                    Amazon Web Services SDK populates this field. For more information
+                    about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making
+                    retries safe with idempotent APIs</a>.
+                  maxLength: 2048
+                  minLength: 1
+                  pattern: .*
+                  type: string
+                Description:
+                  description: The description of the event integration.
+                  maxLength: 1000
+                  minLength: 1
+                  pattern: .*
+                  type: string
+                EventBridgeBus:
+                  description: The EventBridge bus.
+                  maxLength: 255
+                  minLength: 1
+                  pattern: ^[a-zA-Z0-9\/\._\-]+$
+                  type: string
+                EventFilter:
+                  description: The event filter.
+                  properties:
+                    Source:
+                      allOf:
+                      - $ref: '#/components/schemas/Source'
+                      - description: The source of the events.
+                  type: object
+                Name:
+                  description: The name of the event integration.
+                  maxLength: 255
+                  minLength: 1
+                  pattern: ^[a-zA-Z0-9\/\._\-]+$
+                  type: string
+                Tags:
+                  additionalProperties:
+                    $ref: '#/components/schemas/TagValue'
+                  description: 'The tags used to organize, track, or control access
+                    for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"}
+                    }.'
+                  maxProperties: 200
+                  minProperties: 1
+                  type: object
+              required:
+              - Name
+              - EventFilter
+              - EventBridgeBus
+              type: object
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateEventIntegrationResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceQuotaExceededException'
+          description: ResourceQuotaExceededException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DuplicateResourceException'
+          description: DuplicateResourceException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '485':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+  /eventIntegrations/{Name}:
+    delete:
+      description: Deletes the specified existing event integration. If the event
+        integration is associated with clients, the request is rejected.
+      operationId: DeleteEventIntegration
+      parameters:
+      - description: The name of the event integration.
+        in: path
+        name: Name
+        required: true
+        schema:
+          maxLength: 255
+          minLength: 1
+          pattern: ^[a-zA-Z0-9\/\._\-]+$
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteEventIntegrationResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+    get:
+      description: Returns information about the event integration.
+      operationId: GetEventIntegration
+      parameters:
+      - description: 'The name of the event integration. '
+        in: path
+        name: Name
+        required: true
+        schema:
+          maxLength: 255
+          minLength: 1
+          pattern: ^[a-zA-Z0-9\/\._\-]+$
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetEventIntegrationResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    patch:
+      description: Updates the description of an event integration.
+      operationId: UpdateEventIntegration
+      parameters:
+      - description: The name of the event integration.
+        in: path
+        name: Name
+        required: true
+        schema:
+          maxLength: 255
+          minLength: 1
+          pattern: ^[a-zA-Z0-9\/\._\-]+$
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                Description:
+                  description: The description of the event inegration.
+                  maxLength: 1000
+                  minLength: 1
+                  pattern: .*
+                  type: string
+              type: object
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateEventIntegrationResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+  /eventIntegrations/{Name}/associations:
+    get:
+      description: 'Returns a paginated list of event integration associations in
+        the account. '
+      operationId: ListEventIntegrationAssociations
+      parameters:
+      - description: 'The name of the event integration. '
+        in: path
+        name: Name
+        required: true
+        schema:
+          maxLength: 255
+          minLength: 1
+          pattern: ^[a-zA-Z0-9\/\._\-]+$
+          type: string
+      - description: The token for the next set of results. Use the value returned
+          in the previous response in the next request to retrieve the next set of
+          results.
+        in: query
+        name: nextToken
+        required: false
+        schema:
+          maxLength: 1000
+          minLength: 1
+          pattern: .*
+          type: string
+      - description: The maximum number of results to return per page.
+        in: query
+        name: maxResults
+        required: false
+        schema:
+          maximum: 50
+          minimum: 1
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListEventIntegrationAssociationsResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+  /tags/{resourceArn}:
+    get:
+      description: Lists the tags for the specified resource.
+      operationId: ListTagsForResource
+      parameters:
+      - description: 'The Amazon Resource Name (ARN) of the resource. '
+        in: path
+        name: resourceArn
+        required: true
+        schema:
+          maxLength: 2048
+          minLength: 1
+          pattern: ^arn:aws:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListTagsForResourceResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    post:
+      description: Adds the specified tags to the specified resource.
+      operationId: TagResource
+      parameters:
+      - description: The Amazon Resource Name (ARN) of the resource.
+        in: path
+        name: resourceArn
+        required: true
+        schema:
+          maxLength: 2048
+          minLength: 1
+          pattern: ^arn:aws:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                tags:
+                  additionalProperties:
+                    $ref: '#/components/schemas/TagValue'
+                  description: 'The tags used to organize, track, or control access
+                    for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"}
+                    }.'
+                  maxProperties: 200
+                  minProperties: 1
+                  type: object
+              required:
+              - tags
+              type: object
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagResourceResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+  /tags/{resourceArn}#tagKeys:
+    delete:
+      description: Removes the specified tags from the specified resource.
+      operationId: UntagResource
+      parameters:
+      - description: The Amazon Resource Name (ARN) of the resource.
+        in: path
+        name: resourceArn
+        required: true
+        schema:
+          maxLength: 2048
+          minLength: 1
+          pattern: ^arn:aws:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}$
+          type: string
+      - description: The tag keys.
+        in: query
+        name: tagKeys
+        required: true
+        schema:
+          items:
+            $ref: '#/components/schemas/TagKey'
+          maxItems: 200
+          minItems: 1
+          type: array
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UntagResourceResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidRequestException'
+          description: InvalidRequestException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServiceError'
+          description: InternalServiceError
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+security:
+- hmac: []
+servers:
+- description: The Amazon AppIntegrations Service multi-region endpoint
+  url: http://app-integrations.{region}.amazonaws.com
+  variables:
+    region:
+      default: us-east-1
+      description: The AWS region
+      enum:
+      - us-east-1
+      - us-east-2
+      - us-west-1
+      - us-west-2
+      - us-gov-west-1
+      - us-gov-east-1
+      - ca-central-1
+      - eu-north-1
+      - eu-west-1
+      - eu-west-2
+      - eu-west-3
+      - eu-central-1
+      - eu-south-1
+      - af-south-1
+      - ap-northeast-1
+      - ap-northeast-2
+      - ap-northeast-3
+      - ap-southeast-1
+      - ap-southeast-2
+      - ap-east-1
+      - ap-south-1
+      - sa-east-1
+      - me-south-1
+- description: The Amazon AppIntegrations Service multi-region endpoint
+  url: https://app-integrations.{region}.amazonaws.com
+  variables:
+    region:
+      default: us-east-1
+      description: The AWS region
+      enum:
+      - us-east-1
+      - us-east-2
+      - us-west-1
+      - us-west-2
+      - us-gov-west-1
+      - us-gov-east-1
+      - ca-central-1
+      - eu-north-1
+      - eu-west-1
+      - eu-west-2
+      - eu-west-3
+      - eu-central-1
+      - eu-south-1
+      - af-south-1
+      - ap-northeast-1
+      - ap-northeast-2
+      - ap-northeast-3
+      - ap-southeast-1
+      - ap-southeast-2
+      - ap-east-1
+      - ap-south-1
+      - sa-east-1
+      - me-south-1
+- description: The Amazon AppIntegrations Service endpoint for China (Beijing) and
+    China (Ningxia)
+  url: http://app-integrations.{region}.amazonaws.com.cn
+  variables:
+    region:
+      default: cn-north-1
+      description: The AWS region
+      enum:
+      - cn-north-1
+      - cn-northwest-1
+- description: The Amazon AppIntegrations Service endpoint for China (Beijing) and
+    China (Ningxia)
+  url: https://app-integrations.{region}.amazonaws.com.cn
+  variables:
+    region:
+      default: cn-north-1
+      description: The AWS region
+      enum:
+      - cn-north-1
+      - cn-northwest-1
+x-hasEquivalentPaths: true

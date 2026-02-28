@@ -1,0 +1,1146 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "My Accounts AI API",
+    "description": "API for interacting with My Accounts AI model",
+    "version": "0.0.1"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/decode_jwt_token": {
+      "get": {
+        "tags": [
+          "Health Check"
+        ],
+        "summary": "Decode JWT Token",
+        "operationId": "decode_jwt_token_decode_jwt_token_get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ping": {
+      "get": {
+        "tags": [
+          "Health Check"
+        ],
+        "summary": "Check health of API",
+        "operationId": "ping_ping_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/supervisor": {
+      "post": {
+        "tags": [
+          "Supervisor"
+        ],
+        "summary": "Submit a request to the MyAccount Agent Supervisor",
+        "operationId": "supervisor_supervisor_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryRequestForUnified_v3"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResponse_v3"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/premier_faq_agent": {
+      "post": {
+        "tags": [
+          "Premier Agents"
+        ],
+        "summary": "Query the Premier MyAccount FAQ Agent",
+        "operationId": "premier_faq_agent_premier_faq_agent_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryRequestForUnified_v3"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResponse_v3"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/premier_apos_agent": {
+      "post": {
+        "tags": [
+          "Premier Agents"
+        ],
+        "summary": "Query the Premier MyAccount APOS Agent",
+        "operationId": "premier_apos_agent_premier_apos_agent_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryRequestForUnified_v3"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResponse_v3"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/premier_ddl_agent": {
+      "post": {
+        "tags": [
+          "Premier Agents"
+        ],
+        "summary": "Query the Premier MyAccount DDL Agent",
+        "operationId": "premier_ddl_agent_premier_ddl_agent_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryRequestForUnified_v3"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResponse_v3"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/premier_generic_agent": {
+      "post": {
+        "tags": [
+          "Premier Agents"
+        ],
+        "summary": "Query the Premier MyAccount Generic Agent",
+        "operationId": "premier_generic_agent_premier_generic_agent_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryRequestForUnified_v3"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResponse_v3"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/csb_faq_agent": {
+      "post": {
+        "tags": [
+          "CSB Agents"
+        ],
+        "summary": "Query the CSB MyAccount FAQ Agent",
+        "operationId": "csb_faq_agent_csb_faq_agent_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryRequestForUnified_v3"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResponse_v3"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/csb_missing_software_agent": {
+      "post": {
+        "tags": [
+          "CSB Agents"
+        ],
+        "summary": "Query the CSB Missing Software Agent",
+        "operationId": "csb_missing_software_agent_csb_missing_software_agent_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryRequestForUnified_v3"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResponse_v3"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/proactive_response": {
+      "post": {
+        "tags": [
+          "Proactive"
+        ],
+        "summary": "Query the MyAccount Agent for Proactive Messages",
+        "operationId": "proactive_response_proactive_response_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProactiveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProactiveResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProactiveExceptionMessage"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProactiveExceptionMessage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/microcontent_response": {
+      "post": {
+        "tags": [
+          "MicroContent"
+        ],
+        "summary": "Proxy to Content Studio MicroContent API",
+        "description": "Public API that proxies request to Content Studio API.\nReturns the same response structure that Content Studio sends.",
+        "operationId": "microcontent_response_microcontent_response_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MicroContentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Content Studio response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Microcontent Response Microcontent Response Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MicroContentExceptionMessage"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MicroContentExceptionMessage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transcribe": {
+      "post": {
+        "tags": [
+          "Transcribe Audio"
+        ],
+        "summary": "transcribe audio",
+        "description": "Transcribe uploaded audio files and store results.\nUses caching to avoid reprocessing existing files.",
+        "operationId": "transcribe_audio_transcribe_post",
+        "parameters": [
+          {
+            "name": "is_premier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Is Premier"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_transcribe_audio_transcribe_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/query": {
+      "post": {
+        "tags": [
+          "fetchvideo api"
+        ],
+        "summary": "query for video",
+        "description": "process a query against the transcripts database.\nreturns relevant segments and a final response.",
+        "operationId": "process_query_query_post",
+        "parameters": [
+          {
+            "name": "user_query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "User Query"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_transcribe_audio_transcribe_post": {
+        "properties": {
+          "files": {
+            "items": {
+              "type": "string",
+              "format": "binary"
+            },
+            "type": "array",
+            "title": "Files"
+          }
+        },
+        "type": "object",
+        "required": [
+          "files"
+        ],
+        "title": "Body_transcribe_audio_transcribe_post"
+      },
+      "CallToActionv1": {
+        "properties": {
+          "action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "title": "CallToActionv1"
+      },
+      "Content": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "citations": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Citations",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "Content"
+      },
+      "Context": {
+        "properties": {
+          "pageContext": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PageContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conversationContext": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Message_v2"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversationcontext"
+          }
+        },
+        "type": "object",
+        "title": "Context"
+      },
+      "FollowUp": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "$ref": "#/components/schemas/FollowUpType"
+          },
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/FollowUpChoice"
+            },
+            "type": "array",
+            "title": "Choices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message",
+          "type",
+          "choices"
+        ],
+        "title": "FollowUp"
+      },
+      "FollowUpChoice": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "mediaUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mediaurl"
+          },
+          "mediaType": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MediaType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mediaSize": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mediasize"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "value"
+        ],
+        "title": "FollowUpChoice"
+      },
+      "FollowUpType": {
+        "type": "string",
+        "enum": [
+          "text",
+          "button"
+        ],
+        "title": "FollowUpType"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MediaType": {
+        "type": "string",
+        "enum": [
+          "image",
+          "video"
+        ],
+        "title": "MediaType"
+      },
+      "Message_v2": {
+        "properties": {
+          "userQuery": {
+            "type": "string",
+            "title": "Userquery"
+          },
+          "botResponse": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Botresponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "userQuery",
+          "botResponse"
+        ],
+        "title": "Message_v2"
+      },
+      "MicroContentExceptionMessage": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "MicroContentExceptionMessage"
+      },
+      "MicroContentRequest": {
+        "properties": {
+          "collectionName": {
+            "type": "string",
+            "title": "Collectionname"
+          },
+          "microContentKeys": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Microcontentkeys"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          }
+        },
+        "type": "object",
+        "required": [
+          "collectionName",
+          "microContentKeys",
+          "region",
+          "country",
+          "language"
+        ],
+        "title": "MicroContentRequest"
+      },
+      "PageContext": {
+        "properties": {
+          "experience": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Experience"
+          }
+        },
+        "type": "object",
+        "title": "PageContext"
+      },
+      "ProactiveExceptionMessage": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ProactiveExceptionMessage"
+      },
+      "ProactivePageContext": {
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "title": "Page Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "page_id"
+        ],
+        "title": "ProactivePageContext"
+      },
+      "ProactiveRequest": {
+        "properties": {
+          "page_context": {
+            "$ref": "#/components/schemas/ProactivePageContext"
+          },
+          "user_context": {
+            "$ref": "#/components/schemas/ProactiveUserContext"
+          },
+          "topic_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic Hint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "page_context",
+          "user_context"
+        ],
+        "title": "ProactiveRequest"
+      },
+      "ProactiveResponse": {
+        "properties": {
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ProactiveResponseSource"
+          }
+        },
+        "type": "object",
+        "required": [
+          "content",
+          "source"
+        ],
+        "title": "ProactiveResponse"
+      },
+      "ProactiveResponseSource": {
+        "type": "string",
+        "enum": [
+          "rewards"
+        ],
+        "const": "rewards",
+        "title": "ProactiveResponseSource"
+      },
+      "ProactiveUserContext": {
+        "properties": {
+          "profile_id": {
+            "type": "string",
+            "title": "Profile Id"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "segment": {
+            "type": "string",
+            "title": "Segment"
+          }
+        },
+        "type": "object",
+        "required": [
+          "profile_id",
+          "email",
+          "language",
+          "country",
+          "segment"
+        ],
+        "title": "ProactiveUserContext"
+      },
+      "QueryRequestForUnified_v3": {
+        "properties": {
+          "sessionID": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "userQuery": {
+            "type": "string",
+            "title": "Userquery"
+          },
+          "messageType": {
+            "type": "string",
+            "title": "Messagetype"
+          },
+          "locale": {
+            "type": "string",
+            "title": "Locale"
+          },
+          "chatID": {
+            "type": "string",
+            "title": "Chatid"
+          },
+          "mcmID": {
+            "type": "string",
+            "title": "Mcmid"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Context"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "isPremier": {
+            "type": "boolean",
+            "title": "Ispremier",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "sessionID",
+          "userQuery",
+          "messageType",
+          "locale",
+          "chatID",
+          "mcmID"
+        ],
+        "title": "QueryRequestForUnified_v3"
+      },
+      "QueryResponse_v3": {
+        "properties": {
+          "agentID": {
+            "type": "string",
+            "title": "Agentid",
+            "default": "UNIFIEDAIAGENT003"
+          },
+          "chatID": {
+            "type": "string",
+            "title": "Chatid"
+          },
+          "sessionID": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "default": "v3"
+          },
+          "content": {
+            "$ref": "#/components/schemas/Content"
+          },
+          "followUp": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FollowUp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "callToActionv1": {
+            "items": {
+              "$ref": "#/components/schemas/CallToActionv1"
+            },
+            "type": "array",
+            "title": "Calltoactionv1"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chatID",
+          "sessionID",
+          "content",
+          "callToActionv1"
+        ],
+        "title": "QueryResponse_v3"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Health Check",
+      "description": "Check the API is functioning ok"
+    },
+    {
+      "name": "Supervisor",
+      "description": "Submit queries to either CSB or Premier MyAccount AI and get responses. (This is the entry-point for external users.)"
+    },
+    {
+      "name": "CSB Agents",
+      "description": "Submit queries to CSB MyAccount AI Agents and get responses."
+    },
+    {
+      "name": "Premier Agents",
+      "description": "Submit queries to Premier MyAccount AI Agents and get responses."
+    },
+    {
+      "name": "Proactive",
+      "description": "Surface proactive assistance to users from MyAccount AI."
+    }
+  ]
+}

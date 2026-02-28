@@ -1,0 +1,2463 @@
+components:
+  parameters:
+    X-Amz-Algorithm:
+      in: header
+      name: X-Amz-Algorithm
+      required: false
+      schema:
+        type: string
+    X-Amz-Content-Sha256:
+      in: header
+      name: X-Amz-Content-Sha256
+      required: false
+      schema:
+        type: string
+    X-Amz-Credential:
+      in: header
+      name: X-Amz-Credential
+      required: false
+      schema:
+        type: string
+    X-Amz-Date:
+      in: header
+      name: X-Amz-Date
+      required: false
+      schema:
+        type: string
+    X-Amz-Security-Token:
+      in: header
+      name: X-Amz-Security-Token
+      required: false
+      schema:
+        type: string
+    X-Amz-Signature:
+      in: header
+      name: X-Amz-Signature
+      required: false
+      schema:
+        type: string
+    X-Amz-SignedHeaders:
+      in: header
+      name: X-Amz-SignedHeaders
+      required: false
+      schema:
+        type: string
+  schemas:
+    AccessDeniedException: {}
+    AlertManagerDefinitionData:
+      description: The alert manager definition data.
+      type: string
+    AlertManagerDefinitionDescription:
+      description: Represents the properties of an alert manager definition.
+      properties:
+        createdAt:
+          allOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - description: The time when the alert manager definition was created.
+        data:
+          allOf:
+          - $ref: '#/components/schemas/AlertManagerDefinitionData'
+          - description: The alert manager definition.
+        modifiedAt:
+          allOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - description: The time when the alert manager definition was modified.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/AlertManagerDefinitionStatus'
+          - description: The status of alert manager definition.
+      required:
+      - createdAt
+      - data
+      - modifiedAt
+      - status
+      type: object
+    AlertManagerDefinitionStatus:
+      description: Represents the status of a definition.
+      properties:
+        statusCode:
+          allOf:
+          - $ref: '#/components/schemas/AlertManagerDefinitionStatusCode'
+          - description: Status code of this definition.
+        statusReason:
+          allOf:
+          - $ref: '#/components/schemas/String'
+          - description: The reason for failure if any.
+      required:
+      - statusCode
+      type: object
+    AlertManagerDefinitionStatusCode:
+      description: State of an alert manager definition.
+      enum:
+      - CREATING
+      - ACTIVE
+      - UPDATING
+      - DELETING
+      - CREATION_FAILED
+      - UPDATE_FAILED
+      type: string
+    ConflictException: {}
+    CreateAlertManagerDefinitionRequest:
+      description: Represents the input of a CreateAlertManagerDefinition operation.
+      properties:
+        clientToken:
+          allOf:
+          - $ref: '#/components/schemas/IdempotencyToken'
+          - description: Optional, unique, case-sensitive, user-provided identifier
+              to ensure the idempotency of the request.
+        data:
+          allOf:
+          - $ref: '#/components/schemas/AlertManagerDefinitionData'
+          - description: The alert manager definition data.
+      required:
+      - data
+      title: CreateAlertManagerDefinitionRequest
+      type: object
+    CreateAlertManagerDefinitionResponse:
+      description: Represents the output of a CreateAlertManagerDefinition operation.
+      properties:
+        status:
+          allOf:
+          - $ref: '#/components/schemas/AlertManagerDefinitionStatus'
+          - description: The status of alert manager definition.
+      required:
+      - status
+      type: object
+    CreateLoggingConfigurationRequest:
+      description: Represents the input of a CreateLoggingConfiguration operation.
+      properties:
+        clientToken:
+          allOf:
+          - $ref: '#/components/schemas/IdempotencyToken'
+          - description: Optional, unique, case-sensitive, user-provided identifier
+              to ensure the idempotency of the request.
+        logGroupArn:
+          allOf:
+          - $ref: '#/components/schemas/LogGroupArn'
+          - description: The ARN of the CW log group to which the vended log data
+              will be published.
+      required:
+      - logGroupArn
+      title: CreateLoggingConfigurationRequest
+      type: object
+    CreateLoggingConfigurationResponse:
+      description: Represents the output of a CreateLoggingConfiguration operation.
+      properties:
+        status:
+          allOf:
+          - $ref: '#/components/schemas/LoggingConfigurationStatus'
+          - description: The status of the logging configuration.
+      required:
+      - status
+      type: object
+    CreateRuleGroupsNamespaceRequest:
+      description: Represents the input of a CreateRuleGroupsNamespace operation.
+      properties:
+        clientToken:
+          allOf:
+          - $ref: '#/components/schemas/IdempotencyToken'
+          - description: Optional, unique, case-sensitive, user-provided identifier
+              to ensure the idempotency of the request.
+        data:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceData'
+          - description: The namespace data that define the rule groups.
+        name:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceName'
+          - description: The rule groups namespace name.
+        tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: Optional, user-provided tags for this rule groups namespace.
+      required:
+      - data
+      - name
+      title: CreateRuleGroupsNamespaceRequest
+      type: object
+    CreateRuleGroupsNamespaceResponse:
+      description: Represents the output of a CreateRuleGroupsNamespace operation.
+      properties:
+        arn:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceArn'
+          - description: The Amazon Resource Name (ARN) of this rule groups namespace.
+        name:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceName'
+          - description: The rule groups namespace name.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceStatus'
+          - description: The status of rule groups namespace.
+        tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: The tags of this rule groups namespace.
+      required:
+      - arn
+      - name
+      - status
+      type: object
+    CreateWorkspaceRequest:
+      description: Represents the input of a CreateWorkspace operation.
+      properties:
+        alias:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceAlias'
+          - description: An optional user-assigned alias for this workspace. This
+              alias is for user reference and does not need to be unique.
+        clientToken:
+          allOf:
+          - $ref: '#/components/schemas/IdempotencyToken'
+          - description: Optional, unique, case-sensitive, user-provided identifier
+              to ensure the idempotency of the request.
+        tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: Optional, user-provided tags for this workspace.
+      title: CreateWorkspaceRequest
+      type: object
+    CreateWorkspaceResponse:
+      description: Represents the output of a CreateWorkspace operation.
+      properties:
+        arn:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceArn'
+          - description: The ARN of the workspace that was just created.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceStatus'
+          - description: The status of the workspace that was just created (usually
+              CREATING).
+        tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: The tags of this workspace.
+        workspaceId:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceId'
+          - description: The generated ID of the workspace that was just created.
+      required:
+      - arn
+      - status
+      - workspaceId
+      type: object
+    DeleteAlertManagerDefinitionRequest:
+      description: Represents the input of a DeleteAlertManagerDefinition operation.
+      properties: {}
+      title: DeleteAlertManagerDefinitionRequest
+      type: object
+    DeleteLoggingConfigurationRequest:
+      description: Represents the input of a DeleteLoggingConfiguration operation.
+      properties: {}
+      title: DeleteLoggingConfigurationRequest
+      type: object
+    DeleteRuleGroupsNamespaceRequest:
+      description: Represents the input of a DeleteRuleGroupsNamespace operation.
+      properties: {}
+      title: DeleteRuleGroupsNamespaceRequest
+      type: object
+    DeleteWorkspaceRequest:
+      description: Represents the input of a DeleteWorkspace operation.
+      properties: {}
+      title: DeleteWorkspaceRequest
+      type: object
+    DescribeAlertManagerDefinitionRequest:
+      description: Represents the input of a DescribeAlertManagerDefinition operation.
+      properties: {}
+      title: DescribeAlertManagerDefinitionRequest
+      type: object
+    DescribeAlertManagerDefinitionResponse:
+      description: Represents the output of a DescribeAlertManagerDefinition operation.
+      properties:
+        alertManagerDefinition:
+          allOf:
+          - $ref: '#/components/schemas/AlertManagerDefinitionDescription'
+          - description: The properties of the selected workspace's alert manager
+              definition.
+      required:
+      - alertManagerDefinition
+      type: object
+    DescribeLoggingConfigurationRequest:
+      description: Represents the input of a DescribeLoggingConfiguration operation.
+      properties: {}
+      title: DescribeLoggingConfigurationRequest
+      type: object
+    DescribeLoggingConfigurationResponse:
+      description: Represents the output of a DescribeLoggingConfiguration operation.
+      properties:
+        loggingConfiguration:
+          allOf:
+          - $ref: '#/components/schemas/LoggingConfigurationMetadata'
+          - description: Metadata object containing information about the logging
+              configuration of a workspace.
+      required:
+      - loggingConfiguration
+      type: object
+    DescribeRuleGroupsNamespaceRequest:
+      description: Represents the input of a DescribeRuleGroupsNamespace operation.
+      properties: {}
+      title: DescribeRuleGroupsNamespaceRequest
+      type: object
+    DescribeRuleGroupsNamespaceResponse:
+      description: Represents the output of a DescribeRuleGroupsNamespace operation.
+      properties:
+        ruleGroupsNamespace:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceDescription'
+          - description: The selected rule groups namespace.
+      required:
+      - ruleGroupsNamespace
+      type: object
+    DescribeWorkspaceRequest:
+      description: Represents the input of a DescribeWorkspace operation.
+      properties: {}
+      title: DescribeWorkspaceRequest
+      type: object
+    DescribeWorkspaceResponse:
+      description: Represents the output of a DescribeWorkspace operation.
+      properties:
+        workspace:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceDescription'
+          - description: The properties of the selected workspace.
+      required:
+      - workspace
+      type: object
+    IdempotencyToken:
+      description: An identifier used to ensure the idempotency of a write request.
+      maxLength: 64
+      minLength: 1
+      pattern: '[!-~]+'
+      type: string
+    InternalServerException: {}
+    ListRuleGroupsNamespacesRequest:
+      description: Represents the input of a ListRuleGroupsNamespaces operation.
+      properties: {}
+      title: ListRuleGroupsNamespacesRequest
+      type: object
+    ListRuleGroupsNamespacesRequestMaxResultsInteger:
+      maximum: 1000
+      minimum: 1
+      type: integer
+    ListRuleGroupsNamespacesResponse:
+      description: Represents the output of a ListRuleGroupsNamespaces operation.
+      properties:
+        nextToken:
+          allOf:
+          - $ref: '#/components/schemas/PaginationToken'
+          - description: Pagination token to use when requesting the next page in
+              this list.
+        ruleGroupsNamespaces:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceSummaryList'
+          - description: The list of the selected rule groups namespaces.
+      required:
+      - ruleGroupsNamespaces
+      type: object
+    ListTagsForResourceRequest:
+      properties: {}
+      title: ListTagsForResourceRequest
+      type: object
+    ListTagsForResourceResponse:
+      properties:
+        tags:
+          $ref: '#/components/schemas/TagMap'
+      type: object
+    ListWorkspacesRequest:
+      description: Represents the input of a ListWorkspaces operation.
+      properties: {}
+      title: ListWorkspacesRequest
+      type: object
+    ListWorkspacesRequestMaxResultsInteger:
+      maximum: 1000
+      minimum: 1
+      type: integer
+    ListWorkspacesResponse:
+      description: Represents the output of a ListWorkspaces operation.
+      properties:
+        nextToken:
+          allOf:
+          - $ref: '#/components/schemas/PaginationToken'
+          - description: Pagination token to use when requesting the next page in
+              this list.
+        workspaces:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceSummaryList'
+          - description: The list of existing workspaces, including those undergoing
+              creation or deletion.
+      required:
+      - workspaces
+      type: object
+    LogGroupArn:
+      pattern: ^arn:aws[a-z0-9-]*:logs:[a-z0-9-]+:\d{12}:log-group:[A-Za-z0-9\.\-\_\#/]{1,512}\:\*$
+      type: string
+    LoggingConfigurationMetadata:
+      description: Represents the properties of a logging configuration metadata.
+      properties:
+        createdAt:
+          allOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - description: The time when the logging configuration was created.
+        logGroupArn:
+          allOf:
+          - $ref: '#/components/schemas/LogGroupArn'
+          - description: The ARN of the CW log group to which the vended log data
+              will be published.
+        modifiedAt:
+          allOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - description: The time when the logging configuration was modified.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/LoggingConfigurationStatus'
+          - description: The status of the logging configuration.
+        workspace:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceId'
+          - description: The workspace where the logging configuration exists.
+      required:
+      - createdAt
+      - logGroupArn
+      - modifiedAt
+      - status
+      - workspace
+      type: object
+    LoggingConfigurationStatus:
+      description: Represents the status of a logging configuration.
+      properties:
+        statusCode:
+          allOf:
+          - $ref: '#/components/schemas/LoggingConfigurationStatusCode'
+          - description: Status code of the logging configuration.
+        statusReason:
+          allOf:
+          - $ref: '#/components/schemas/String'
+          - description: The reason for failure if any.
+      required:
+      - statusCode
+      type: object
+    LoggingConfigurationStatusCode:
+      description: State of a logging configuration.
+      enum:
+      - CREATING
+      - ACTIVE
+      - UPDATING
+      - DELETING
+      - CREATION_FAILED
+      - UPDATE_FAILED
+      type: string
+    PaginationToken:
+      description: A token used to access the next page in a paginated result set.
+      type: string
+    PutAlertManagerDefinitionRequest:
+      description: Represents the input of a PutAlertManagerDefinition operation.
+      properties:
+        clientToken:
+          allOf:
+          - $ref: '#/components/schemas/IdempotencyToken'
+          - description: Optional, unique, case-sensitive, user-provided identifier
+              to ensure the idempotency of the request.
+        data:
+          allOf:
+          - $ref: '#/components/schemas/AlertManagerDefinitionData'
+          - description: The alert manager definition data.
+      required:
+      - data
+      title: PutAlertManagerDefinitionRequest
+      type: object
+    PutAlertManagerDefinitionResponse:
+      description: Represents the output of a PutAlertManagerDefinition operation.
+      properties:
+        status:
+          allOf:
+          - $ref: '#/components/schemas/AlertManagerDefinitionStatus'
+          - description: The status of alert manager definition.
+      required:
+      - status
+      type: object
+    PutRuleGroupsNamespaceRequest:
+      description: Represents the input of a PutRuleGroupsNamespace operation.
+      properties:
+        clientToken:
+          allOf:
+          - $ref: '#/components/schemas/IdempotencyToken'
+          - description: Optional, unique, case-sensitive, user-provided identifier
+              to ensure the idempotency of the request.
+        data:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceData'
+          - description: The namespace data that define the rule groups.
+      required:
+      - data
+      title: PutRuleGroupsNamespaceRequest
+      type: object
+    PutRuleGroupsNamespaceResponse:
+      description: Represents the output of a PutRuleGroupsNamespace operation.
+      properties:
+        arn:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceArn'
+          - description: The Amazon Resource Name (ARN) of this rule groups namespace.
+        name:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceName'
+          - description: The rule groups namespace name.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceStatus'
+          - description: The status of rule groups namespace.
+        tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: The tags of this rule groups namespace.
+      required:
+      - arn
+      - name
+      - status
+      type: object
+    ResourceNotFoundException: {}
+    RuleGroupsNamespaceArn:
+      description: An ARN identifying a rule groups namespace.
+      type: string
+    RuleGroupsNamespaceData:
+      description: The rule groups namespace data.
+      type: string
+    RuleGroupsNamespaceDescription:
+      description: Represents a description of the rule groups namespace.
+      properties:
+        arn:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceArn'
+          - description: The Amazon Resource Name (ARN) of this rule groups namespace.
+        createdAt:
+          allOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - description: The time when the rule groups namespace was created.
+        data:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceData'
+          - description: The rule groups namespace data.
+        modifiedAt:
+          allOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - description: The time when the rule groups namespace was modified.
+        name:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceName'
+          - description: The rule groups namespace name.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceStatus'
+          - description: The status of rule groups namespace.
+        tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: The tags of this rule groups namespace.
+      required:
+      - arn
+      - createdAt
+      - data
+      - modifiedAt
+      - name
+      - status
+      type: object
+    RuleGroupsNamespaceName:
+      description: The namespace name that the rule group belong to.
+      maxLength: 64
+      minLength: 1
+      pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+      type: string
+    RuleGroupsNamespaceStatus:
+      description: Represents the status of a namespace.
+      properties:
+        statusCode:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceStatusCode'
+          - description: Status code of this namespace.
+        statusReason:
+          allOf:
+          - $ref: '#/components/schemas/String'
+          - description: The reason for failure if any.
+      required:
+      - statusCode
+      type: object
+    RuleGroupsNamespaceStatusCode:
+      description: State of a namespace.
+      enum:
+      - CREATING
+      - ACTIVE
+      - UPDATING
+      - DELETING
+      - CREATION_FAILED
+      - UPDATE_FAILED
+      type: string
+    RuleGroupsNamespaceSummary:
+      description: Represents a summary of the rule groups namespace.
+      properties:
+        arn:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceArn'
+          - description: The Amazon Resource Name (ARN) of this rule groups namespace.
+        createdAt:
+          allOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - description: The time when the rule groups namespace was created.
+        modifiedAt:
+          allOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - description: The time when the rule groups namespace was modified.
+        name:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceName'
+          - description: The rule groups namespace name.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RuleGroupsNamespaceStatus'
+          - description: The status of rule groups namespace.
+        tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: The tags of this rule groups namespace.
+      required:
+      - arn
+      - createdAt
+      - modifiedAt
+      - name
+      - status
+      type: object
+    RuleGroupsNamespaceSummaryList:
+      description: A list of rule groups namespace summary.
+      items:
+        $ref: '#/components/schemas/RuleGroupsNamespaceSummary'
+      type: array
+    ServiceQuotaExceededException: {}
+    String:
+      type: string
+    TagKey:
+      maxLength: 128
+      minLength: 1
+      pattern: ^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$
+      type: string
+    TagKeys:
+      items:
+        $ref: '#/components/schemas/TagKey'
+      type: array
+    TagMap:
+      additionalProperties:
+        $ref: '#/components/schemas/TagValue'
+      description: The list of tags assigned to the resource.
+      maxProperties: 50
+      minProperties: 0
+      type: object
+    TagResourceRequest:
+      properties:
+        tags:
+          $ref: '#/components/schemas/TagMap'
+      required:
+      - tags
+      title: TagResourceRequest
+      type: object
+    TagResourceResponse:
+      properties: {}
+      type: object
+    TagValue:
+      maxLength: 256
+      minLength: 0
+      pattern: ^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$
+      type: string
+    ThrottlingException: {}
+    Timestamp:
+      format: date-time
+      type: string
+    UntagResourceRequest:
+      properties: {}
+      title: UntagResourceRequest
+      type: object
+    UntagResourceResponse:
+      properties: {}
+      type: object
+    UpdateLoggingConfigurationRequest:
+      description: Represents the input of an UpdateLoggingConfiguration operation.
+      properties:
+        clientToken:
+          allOf:
+          - $ref: '#/components/schemas/IdempotencyToken'
+          - description: Optional, unique, case-sensitive, user-provided identifier
+              to ensure the idempotency of the request.
+        logGroupArn:
+          allOf:
+          - $ref: '#/components/schemas/LogGroupArn'
+          - description: The ARN of the CW log group to which the vended log data
+              will be published.
+      required:
+      - logGroupArn
+      title: UpdateLoggingConfigurationRequest
+      type: object
+    UpdateLoggingConfigurationResponse:
+      description: Represents the output of an UpdateLoggingConfiguration operation.
+      properties:
+        status:
+          allOf:
+          - $ref: '#/components/schemas/LoggingConfigurationStatus'
+          - description: The status of the logging configuration.
+      required:
+      - status
+      type: object
+    UpdateWorkspaceAliasRequest:
+      description: Represents the input of an UpdateWorkspaceAlias operation.
+      properties:
+        alias:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceAlias'
+          - description: The new alias of the workspace.
+        clientToken:
+          allOf:
+          - $ref: '#/components/schemas/IdempotencyToken'
+          - description: Optional, unique, case-sensitive, user-provided identifier
+              to ensure the idempotency of the request.
+      title: UpdateWorkspaceAliasRequest
+      type: object
+    Uri:
+      maxLength: 1024
+      minLength: 1
+      type: string
+    ValidationException: {}
+    WorkspaceAlias:
+      description: A user-assigned workspace alias.
+      maxLength: 100
+      minLength: 1
+      type: string
+    WorkspaceArn:
+      description: An ARN identifying a Workspace.
+      type: string
+    WorkspaceDescription:
+      description: Represents the properties of a workspace.
+      properties:
+        alias:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceAlias'
+          - description: Alias of this workspace.
+        arn:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceArn'
+          - description: The Amazon Resource Name (ARN) of this workspace.
+        createdAt:
+          allOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - description: The time when the workspace was created.
+        prometheusEndpoint:
+          allOf:
+          - $ref: '#/components/schemas/Uri'
+          - description: Prometheus endpoint URI.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceStatus'
+          - description: The status of this workspace.
+        tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: The tags of this workspace.
+        workspaceId:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceId'
+          - description: Unique string identifying this workspace.
+      required:
+      - arn
+      - createdAt
+      - status
+      - workspaceId
+      type: object
+    WorkspaceId:
+      description: A workspace ID.
+      maxLength: 64
+      minLength: 1
+      pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+      type: string
+    WorkspaceStatus:
+      description: Represents the status of a workspace.
+      properties:
+        statusCode:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceStatusCode'
+          - description: Status code of this workspace.
+      required:
+      - statusCode
+      type: object
+    WorkspaceStatusCode:
+      description: State of a workspace.
+      enum:
+      - CREATING
+      - ACTIVE
+      - UPDATING
+      - DELETING
+      - CREATION_FAILED
+      type: string
+    WorkspaceSummary:
+      description: Represents a summary of the properties of a workspace.
+      properties:
+        alias:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceAlias'
+          - description: Alias of this workspace.
+        arn:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceArn'
+          - description: The AmazonResourceName of this workspace.
+        createdAt:
+          allOf:
+          - $ref: '#/components/schemas/Timestamp'
+          - description: The time when the workspace was created.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceStatus'
+          - description: The status of this workspace.
+        tags:
+          allOf:
+          - $ref: '#/components/schemas/TagMap'
+          - description: The tags of this workspace.
+        workspaceId:
+          allOf:
+          - $ref: '#/components/schemas/WorkspaceId'
+          - description: Unique string identifying this workspace.
+      required:
+      - arn
+      - createdAt
+      - status
+      - workspaceId
+      type: object
+    WorkspaceSummaryList:
+      description: A list of workspace summaries.
+      items:
+        $ref: '#/components/schemas/WorkspaceSummary'
+      type: array
+  securitySchemes:
+    hmac:
+      description: Amazon Signature authorization v4
+      in: header
+      name: Authorization
+      type: apiKey
+      x-amazon-apigateway-authtype: awsSigv4
+externalDocs:
+  description: Amazon Web Services documentation
+  url: https://docs.aws.amazon.com/aps/
+info:
+  contact:
+    email: mike.ralphson@gmail.com
+    name: Mike Ralphson
+    url: https://github.com/mermade/aws2openapi
+    x-twitter: PermittedSoc
+  description: Amazon Managed Service for Prometheus
+  license:
+    name: Apache 2.0 License
+    url: http://www.apache.org/licenses/
+  termsOfService: https://aws.amazon.com/service-terms/
+  title: Amazon Prometheus Service
+  version: '2020-08-01'
+  x-apiClientRegistration:
+    url: https://portal.aws.amazon.com/gp/aws/developer/registration/index.html?nc2=h_ct
+  x-apisguru-categories:
+  - cloud
+  x-aws-signingName: aps
+  x-logo:
+    backgroundColor: '#FFFFFF'
+    url: https://api.apis.guru/v2/cache/logo/https_twitter.com_awscloud_profile_image.png
+  x-origin:
+  - contentType: application/json
+    converter:
+      url: https://github.com/mermade/aws2openapi
+      version: 1.0.0
+    url: https://raw.githubusercontent.com/aws/aws-sdk-js/master/apis/amp-2020-08-01.normal.json
+    x-apisguru-driver: external
+  x-preferred: true
+  x-providerName: amazonaws.com
+  x-release: v4
+  x-serviceName: amp
+openapi: 3.0.0
+paths:
+  /tags/{resourceArn}:
+    get:
+      description: Lists the tags you have assigned to the resource.
+      operationId: ListTagsForResource
+      parameters:
+      - description: The ARN of the resource.
+        in: path
+        name: resourceArn
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListTagsForResourceResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    post:
+      description: Creates tags for the specified resource.
+      operationId: TagResource
+      parameters:
+      - description: The ARN of the resource.
+        in: path
+        name: resourceArn
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                tags:
+                  additionalProperties:
+                    $ref: '#/components/schemas/TagValue'
+                  description: The list of tags assigned to the resource.
+                  maxProperties: 50
+                  minProperties: 0
+                  type: object
+              required:
+              - tags
+              type: object
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagResourceResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+  /tags/{resourceArn}#tagKeys:
+    delete:
+      description: Deletes tags from the specified resource.
+      operationId: UntagResource
+      parameters:
+      - description: The ARN of the resource.
+        in: path
+        name: resourceArn
+        required: true
+        schema:
+          type: string
+      - description: One or more tag keys
+        in: query
+        name: tagKeys
+        required: true
+        schema:
+          items:
+            $ref: '#/components/schemas/TagKey'
+          type: array
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UntagResourceResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+  /workspaces:
+    get:
+      description: Lists all AMP workspaces, including workspaces being created or
+        deleted.
+      operationId: ListWorkspaces
+      parameters:
+      - description: Optional filter for workspace alias. Only the workspaces with
+          aliases that begin with this value will be returned.
+        in: query
+        name: alias
+        required: false
+        schema:
+          description: A user-assigned workspace alias.
+          maxLength: 100
+          minLength: 1
+          type: string
+      - description: Maximum results to return in response (default=100, maximum=1000).
+        in: query
+        name: maxResults
+        required: false
+        schema:
+          maximum: 1000
+          minimum: 1
+          type: integer
+      - description: Pagination token to request the next page in a paginated list.
+          This token is obtained from the output of the previous ListWorkspaces request.
+        in: query
+        name: nextToken
+        required: false
+        schema:
+          description: A token used to access the next page in a paginated result
+            set.
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListWorkspacesResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    post:
+      description: Creates a new AMP workspace.
+      operationId: CreateWorkspace
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                alias:
+                  description: A user-assigned workspace alias.
+                  maxLength: 100
+                  minLength: 1
+                  type: string
+                clientToken:
+                  description: An identifier used to ensure the idempotency of a write
+                    request.
+                  maxLength: 64
+                  minLength: 1
+                  pattern: '[!-~]+'
+                  type: string
+                tags:
+                  additionalProperties:
+                    $ref: '#/components/schemas/TagValue'
+                  description: The list of tags assigned to the resource.
+                  maxProperties: 50
+                  minProperties: 0
+                  type: object
+              type: object
+        required: true
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateWorkspaceResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictException'
+          description: ConflictException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+        '485':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceQuotaExceededException'
+          description: ServiceQuotaExceededException
+  /workspaces/{workspaceId}:
+    delete:
+      description: Deletes an AMP workspace.
+      operationId: DeleteWorkspace
+      parameters:
+      - description: Optional, unique, case-sensitive, user-provided identifier to
+          ensure the idempotency of the request.
+        in: query
+        name: clientToken
+        required: false
+        schema:
+          description: An identifier used to ensure the idempotency of a write request.
+          maxLength: 64
+          minLength: 1
+          pattern: '[!-~]+'
+          type: string
+      - description: The ID of the workspace to delete.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      responses:
+        '202':
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictException'
+          description: ConflictException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '485':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    get:
+      description: Describes an existing AMP workspace.
+      operationId: DescribeWorkspace
+      parameters:
+      - description: The ID of the workspace to describe.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DescribeWorkspaceResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+  /workspaces/{workspaceId}/alertmanager/definition:
+    delete:
+      description: Deletes an alert manager definition.
+      operationId: DeleteAlertManagerDefinition
+      parameters:
+      - description: Optional, unique, case-sensitive, user-provided identifier to
+          ensure the idempotency of the request.
+        in: query
+        name: clientToken
+        required: false
+        schema:
+          description: An identifier used to ensure the idempotency of a write request.
+          maxLength: 64
+          minLength: 1
+          pattern: '[!-~]+'
+          type: string
+      - description: The ID of the workspace in which to delete the alert manager
+          definition.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      responses:
+        '202':
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictException'
+          description: ConflictException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '485':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    get:
+      description: Describes an alert manager definition.
+      operationId: DescribeAlertManagerDefinition
+      parameters:
+      - description: The ID of the workspace to describe.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DescribeAlertManagerDefinitionResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    post:
+      description: Create an alert manager definition.
+      operationId: CreateAlertManagerDefinition
+      parameters:
+      - description: The ID of the workspace in which to create the alert manager
+          definition.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                clientToken:
+                  description: An identifier used to ensure the idempotency of a write
+                    request.
+                  maxLength: 64
+                  minLength: 1
+                  pattern: '[!-~]+'
+                  type: string
+                data:
+                  description: The alert manager definition data.
+                  type: string
+              required:
+              - data
+              type: object
+        required: true
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateAlertManagerDefinitionResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictException'
+          description: ConflictException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '485':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+        '486':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceQuotaExceededException'
+          description: ServiceQuotaExceededException
+    put:
+      description: Update an alert manager definition.
+      operationId: PutAlertManagerDefinition
+      parameters:
+      - description: The ID of the workspace in which to update the alert manager
+          definition.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                clientToken:
+                  description: An identifier used to ensure the idempotency of a write
+                    request.
+                  maxLength: 64
+                  minLength: 1
+                  pattern: '[!-~]+'
+                  type: string
+                data:
+                  description: The alert manager definition data.
+                  type: string
+              required:
+              - data
+              type: object
+        required: true
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PutAlertManagerDefinitionResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictException'
+          description: ConflictException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '485':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+        '486':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceQuotaExceededException'
+          description: ServiceQuotaExceededException
+  /workspaces/{workspaceId}/alias:
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    post:
+      description: Updates an AMP workspace alias.
+      operationId: UpdateWorkspaceAlias
+      parameters:
+      - description: The ID of the workspace being updated.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                alias:
+                  description: A user-assigned workspace alias.
+                  maxLength: 100
+                  minLength: 1
+                  type: string
+                clientToken:
+                  description: An identifier used to ensure the idempotency of a write
+                    request.
+                  maxLength: 64
+                  minLength: 1
+                  pattern: '[!-~]+'
+                  type: string
+              type: object
+        required: true
+      responses:
+        '204':
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictException'
+          description: ConflictException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '485':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+        '486':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceQuotaExceededException'
+          description: ServiceQuotaExceededException
+  /workspaces/{workspaceId}/logging:
+    delete:
+      description: Delete logging configuration.
+      operationId: DeleteLoggingConfiguration
+      parameters:
+      - description: Optional, unique, case-sensitive, user-provided identifier to
+          ensure the idempotency of the request.
+        in: query
+        name: clientToken
+        required: false
+        schema:
+          description: An identifier used to ensure the idempotency of a write request.
+          maxLength: 64
+          minLength: 1
+          pattern: '[!-~]+'
+          type: string
+      - description: The ID of the workspace to vend logs to.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      responses:
+        '202':
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictException'
+          description: ConflictException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    get:
+      description: Describes logging configuration.
+      operationId: DescribeLoggingConfiguration
+      parameters:
+      - description: The ID of the workspace to vend logs to.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DescribeLoggingConfigurationResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    post:
+      description: Create logging configuration.
+      operationId: CreateLoggingConfiguration
+      parameters:
+      - description: The ID of the workspace to vend logs to.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                clientToken:
+                  description: An identifier used to ensure the idempotency of a write
+                    request.
+                  maxLength: 64
+                  minLength: 1
+                  pattern: '[!-~]+'
+                  type: string
+                logGroupArn:
+                  description: The ARN of the CW log group to which the vended log
+                    data will be published.
+                  pattern: ^arn:aws[a-z0-9-]*:logs:[a-z0-9-]+:\d{12}:log-group:[A-Za-z0-9\.\-\_\#/]{1,512}\:\*$
+                  type: string
+              required:
+              - logGroupArn
+              type: object
+        required: true
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateLoggingConfigurationResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    put:
+      description: Update logging configuration.
+      operationId: UpdateLoggingConfiguration
+      parameters:
+      - description: The ID of the workspace to vend logs to.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                clientToken:
+                  description: An identifier used to ensure the idempotency of a write
+                    request.
+                  maxLength: 64
+                  minLength: 1
+                  pattern: '[!-~]+'
+                  type: string
+                logGroupArn:
+                  description: The ARN of the CW log group to which the vended log
+                    data will be published.
+                  pattern: ^arn:aws[a-z0-9-]*:logs:[a-z0-9-]+:\d{12}:log-group:[A-Za-z0-9\.\-\_\#/]{1,512}\:\*$
+                  type: string
+              required:
+              - logGroupArn
+              type: object
+        required: true
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateLoggingConfigurationResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictException'
+          description: ConflictException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+  /workspaces/{workspaceId}/rulegroupsnamespaces:
+    get:
+      description: Lists rule groups namespaces.
+      operationId: ListRuleGroupsNamespaces
+      parameters:
+      - description: Maximum results to return in response (default=100, maximum=1000).
+        in: query
+        name: maxResults
+        required: false
+        schema:
+          maximum: 1000
+          minimum: 1
+          type: integer
+      - description: Optional filter for rule groups namespace name. Only the rule
+          groups namespace that begin with this value will be returned.
+        in: query
+        name: name
+        required: false
+        schema:
+          description: The namespace name that the rule group belong to.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      - description: Pagination token to request the next page in a paginated list.
+          This token is obtained from the output of the previous ListRuleGroupsNamespaces
+          request.
+        in: query
+        name: nextToken
+        required: false
+        schema:
+          description: A token used to access the next page in a paginated result
+            set.
+          type: string
+      - description: The ID of the workspace.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListRuleGroupsNamespacesResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    post:
+      description: Create a rule group namespace.
+      operationId: CreateRuleGroupsNamespace
+      parameters:
+      - description: The ID of the workspace in which to create the rule group namespace.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                clientToken:
+                  description: An identifier used to ensure the idempotency of a write
+                    request.
+                  maxLength: 64
+                  minLength: 1
+                  pattern: '[!-~]+'
+                  type: string
+                data:
+                  description: The rule groups namespace data.
+                  type: string
+                name:
+                  description: The namespace name that the rule group belong to.
+                  maxLength: 64
+                  minLength: 1
+                  pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+                  type: string
+                tags:
+                  additionalProperties:
+                    $ref: '#/components/schemas/TagValue'
+                  description: The list of tags assigned to the resource.
+                  maxProperties: 50
+                  minProperties: 0
+                  type: object
+              required:
+              - data
+              - name
+              type: object
+        required: true
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateRuleGroupsNamespaceResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictException'
+          description: ConflictException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '485':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+        '486':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceQuotaExceededException'
+          description: ServiceQuotaExceededException
+  /workspaces/{workspaceId}/rulegroupsnamespaces/{name}:
+    delete:
+      description: Delete a rule groups namespace.
+      operationId: DeleteRuleGroupsNamespace
+      parameters:
+      - description: Optional, unique, case-sensitive, user-provided identifier to
+          ensure the idempotency of the request.
+        in: query
+        name: clientToken
+        required: false
+        schema:
+          description: An identifier used to ensure the idempotency of a write request.
+          maxLength: 64
+          minLength: 1
+          pattern: '[!-~]+'
+          type: string
+      - description: The rule groups namespace name.
+        in: path
+        name: name
+        required: true
+        schema:
+          description: The namespace name that the rule group belong to.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      - description: The ID of the workspace to delete rule group definition.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      responses:
+        '202':
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictException'
+          description: ConflictException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '485':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    get:
+      description: Describe a rule groups namespace.
+      operationId: DescribeRuleGroupsNamespace
+      parameters:
+      - description: The rule groups namespace.
+        in: path
+        name: name
+        required: true
+        schema:
+          description: The namespace name that the rule group belong to.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      - description: The ID of the workspace to describe.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DescribeRuleGroupsNamespaceResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    put:
+      description: Update a rule groups namespace.
+      operationId: PutRuleGroupsNamespace
+      parameters:
+      - description: The rule groups namespace name.
+        in: path
+        name: name
+        required: true
+        schema:
+          description: The namespace name that the rule group belong to.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      - description: The ID of the workspace in which to update the rule group namespace.
+        in: path
+        name: workspaceId
+        required: true
+        schema:
+          description: A workspace ID.
+          maxLength: 64
+          minLength: 1
+          pattern: '[0-9A-Za-z][-.0-9A-Z_a-z]*'
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                clientToken:
+                  description: An identifier used to ensure the idempotency of a write
+                    request.
+                  maxLength: 64
+                  minLength: 1
+                  pattern: '[!-~]+'
+                  type: string
+                data:
+                  description: The rule groups namespace data.
+                  type: string
+              required:
+              - data
+              type: object
+        required: true
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PutRuleGroupsNamespaceResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThrottlingException'
+          description: ThrottlingException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflictException'
+          description: ConflictException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationException'
+          description: ValidationException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceNotFoundException'
+          description: ResourceNotFoundException
+        '484':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessDeniedException'
+          description: AccessDeniedException
+        '485':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerException'
+          description: InternalServerException
+        '486':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceQuotaExceededException'
+          description: ServiceQuotaExceededException
+security:
+- hmac: []
+servers:
+- description: The Amazon Prometheus Service multi-region endpoint
+  url: http://aps.{region}.amazonaws.com
+  variables:
+    region:
+      default: us-east-1
+      description: The AWS region
+      enum:
+      - us-east-1
+      - us-east-2
+      - us-west-1
+      - us-west-2
+      - us-gov-west-1
+      - us-gov-east-1
+      - ca-central-1
+      - eu-north-1
+      - eu-west-1
+      - eu-west-2
+      - eu-west-3
+      - eu-central-1
+      - eu-south-1
+      - af-south-1
+      - ap-northeast-1
+      - ap-northeast-2
+      - ap-northeast-3
+      - ap-southeast-1
+      - ap-southeast-2
+      - ap-east-1
+      - ap-south-1
+      - sa-east-1
+      - me-south-1
+- description: The Amazon Prometheus Service multi-region endpoint
+  url: https://aps.{region}.amazonaws.com
+  variables:
+    region:
+      default: us-east-1
+      description: The AWS region
+      enum:
+      - us-east-1
+      - us-east-2
+      - us-west-1
+      - us-west-2
+      - us-gov-west-1
+      - us-gov-east-1
+      - ca-central-1
+      - eu-north-1
+      - eu-west-1
+      - eu-west-2
+      - eu-west-3
+      - eu-central-1
+      - eu-south-1
+      - af-south-1
+      - ap-northeast-1
+      - ap-northeast-2
+      - ap-northeast-3
+      - ap-southeast-1
+      - ap-southeast-2
+      - ap-east-1
+      - ap-south-1
+      - sa-east-1
+      - me-south-1
+- description: The Amazon Prometheus Service endpoint for China (Beijing) and China
+    (Ningxia)
+  url: http://aps.{region}.amazonaws.com.cn
+  variables:
+    region:
+      default: cn-north-1
+      description: The AWS region
+      enum:
+      - cn-north-1
+      - cn-northwest-1
+- description: The Amazon Prometheus Service endpoint for China (Beijing) and China
+    (Ningxia)
+  url: https://aps.{region}.amazonaws.com.cn
+  variables:
+    region:
+      default: cn-north-1
+      description: The AWS region
+      enum:
+      - cn-north-1
+      - cn-northwest-1
+x-hasEquivalentPaths: true

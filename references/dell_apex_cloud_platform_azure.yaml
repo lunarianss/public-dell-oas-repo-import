@@ -1,0 +1,143 @@
+#
+# Copyright (c) 2023 Dell Inc. or its subsidiaries. All Rights Reserved.
+#
+# This software contains the intellectual property of Dell Inc. or is licensed to Dell Inc. from third parties.
+# Use of this software and the intellectual property contained therein is expressly limited to the terms and conditions
+# of the License Agreement under which it is provided by or on behalf of Dell Inc. or its subsidiaries.
+#
+
+openapi: 3.0.0
+info:
+  description: Dell APEX Cloud Platform REST API provides a programmatic interface for performing administrative tasks on Dell APEX Cloud Platform for Microsoft Azure. The data is available in JSON format.
+  title: Dell APEX Cloud Platform for Microsoft Azure REST API
+  version: 1.0.000
+  contact:
+    name: The Dell APEX Cloud Platform Team
+
+tags:
+  - name: Authentication of APEX Cloud Platform Manager
+    description: Authentication of APEX Cloud Platform Manager
+  - name: Installation and deployment of the APEX Cloud Platform for Microsoft Azure
+    description: Install and deploy the APEX Cloud Platform for Microsoft Azure
+servers:
+  - description: APEX Cloud Platform Manager server
+    url: /rest/apex-cp
+
+
+paths:
+    /v1/ldaps-certs/initialize:
+      post:
+        tags:
+          - Authentication of APEX Cloud Platform Manager
+        summary: Upload LDAPs root CA and intermediate CA certificates to the APEX Cloud Platform Manager server
+        description: Upload LDAPs root CA and intermediate CA certificates to APEX Cloud Platform Manager server. The 400 error is returned if the certificates were used during installation.
+        requestBody:
+          description: The LDAPs root CA certificate only or root CA certificate with intermediate CA certificates
+          required: true
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CertificateSpec'
+              examples:
+                LDAPsCertificateExample:
+                  value:
+                    [
+                      {
+                        "cert_type": "ROOT",
+                        "cert": "-----BEGIN CERTIFICATE-----\nMIIDZTCCAk2gAwIBAgIUbRnZKHkA5c/zm8vCVbXYVYz4Q0owDQYJKoZIhvcNAQEL\nBQAwQTELMAkGA1UEBhMCY24xDzANBgNVBAoMBm15Y29tcDEQMA4GA1UECwwHbXln\n-----END CERTIFICATE-----"
+                      },
+                      {
+                        "cert_type": "INTERMEDIATE",
+                        "cert": "-----BEGIN CERTIFICATE-----\nMIIDZTCCAk2gAwIBAgIUbRnZKHkA5c/zm8vCVbXYVYz4Q0owDQYJKoZIhvcNAQEL\nBQAwQTELMAkGA1UEBhMCY24xDzANBgNVBAoMBm15Y29tcDEQMA4GA1UECwwHbXln\n-----END CERTIFICATE-----"
+                      }
+                    ]
+        responses:
+          '200':
+            $ref: '#/components/responses/200'
+          '400':
+            description: Invalid request parameters
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/ErrorInfo'
+                examples:
+                  InitializeCertErrorExample:
+                    value:
+                      message_code: AZ_05_4_0027
+                      message: The APEX cluster has been built, and the LDAPs certificate has already been initialized
+          '500':
+            $ref: '#/components/responses/500'
+        operationId: v1_cert_initialize_post
+
+components:
+  schemas:
+    ErrorInfo:
+      type: object
+      required:
+        - message
+      properties:
+        message_code:
+          type: string
+        error_code:
+          type: integer
+          format: int32
+        message:
+          type: string
+
+    CertificateSpec:
+      description: The configuration of certificate
+      type: object
+      required:
+        - cert_type
+        - cert
+      properties:
+        cert_type:
+          description: Certificate type. The root CA certificate only or root CA certificate with intermediate CA certificates. The supported values are ROOT and INTERMEDIATE.
+          type: string
+          enum:
+            - ROOT
+            - INTERMEDIATE
+        cert:
+          description: Content of certificate in the PEM format. Each line should be followed by an escape character "\n".
+          type: string
+
+  responses:
+    '200':
+      description: The request is successful
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - result
+            properties:
+              result:
+                type: string
+                example: "SUCCESS"
+    '202':
+      description: The request has been accepted for processing, but the processing has not yet been completed.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - request_id
+            properties:
+              request_id:
+                type: string
+                example: 5ffe7062-a590-45b8-a172-8d2cf119562e
+          examples:
+            Example:
+              value:
+                request_id: 5ffe7062-a590-45b8-a172-8d2cf119562e
+    '500':
+      description: A general error occurred
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+          example:
+            message: The server failed to complete the request due to an internal error. Try again later.
+

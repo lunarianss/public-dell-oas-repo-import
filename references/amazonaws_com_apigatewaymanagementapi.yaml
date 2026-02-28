@@ -1,0 +1,375 @@
+components:
+  parameters:
+    X-Amz-Algorithm:
+      in: header
+      name: X-Amz-Algorithm
+      required: false
+      schema:
+        type: string
+    X-Amz-Content-Sha256:
+      in: header
+      name: X-Amz-Content-Sha256
+      required: false
+      schema:
+        type: string
+    X-Amz-Credential:
+      in: header
+      name: X-Amz-Credential
+      required: false
+      schema:
+        type: string
+    X-Amz-Date:
+      in: header
+      name: X-Amz-Date
+      required: false
+      schema:
+        type: string
+    X-Amz-Security-Token:
+      in: header
+      name: X-Amz-Security-Token
+      required: false
+      schema:
+        type: string
+    X-Amz-Signature:
+      in: header
+      name: X-Amz-Signature
+      required: false
+      schema:
+        type: string
+    X-Amz-SignedHeaders:
+      in: header
+      name: X-Amz-SignedHeaders
+      required: false
+      schema:
+        type: string
+  schemas:
+    Data:
+      description: The data to be sent to the client specified by its connection id.
+      maxLength: 131072
+      type: string
+    DeleteConnectionRequest:
+      properties: {}
+      title: DeleteConnectionRequest
+      type: object
+    ForbiddenException: {}
+    GetConnectionRequest:
+      properties: {}
+      title: GetConnectionRequest
+      type: object
+    GetConnectionResponse:
+      properties:
+        ConnectedAt:
+          allOf:
+          - $ref: '#/components/schemas/__timestampIso8601'
+          - description: The time in ISO 8601 format for when the connection was established.
+            xml:
+              name: connectedAt
+        Identity:
+          allOf:
+          - $ref: '#/components/schemas/Identity'
+          - xml:
+              name: identity
+        LastActiveAt:
+          allOf:
+          - $ref: '#/components/schemas/__timestampIso8601'
+          - description: The time in ISO 8601 format for when the connection was last
+              active.
+            xml:
+              name: lastActiveAt
+      type: object
+    GoneException: {}
+    Identity:
+      properties:
+        SourceIp:
+          allOf:
+          - $ref: '#/components/schemas/__string'
+          - description: The source IP address of the TCP connection making the request
+              to API Gateway.
+            xml:
+              name: sourceIp
+        UserAgent:
+          allOf:
+          - $ref: '#/components/schemas/__string'
+          - description: The User Agent of the API caller.
+            xml:
+              name: userAgent
+      required:
+      - SourceIp
+      - UserAgent
+      type: object
+    LimitExceededException: {}
+    PayloadTooLargeException: {}
+    PostToConnectionRequest:
+      properties:
+        Data:
+          allOf:
+          - $ref: '#/components/schemas/Data'
+          - description: The data to be sent to the client specified by its connection
+              id.
+      required:
+      - Data
+      title: PostToConnectionRequest
+      type: object
+    __string:
+      type: string
+    __timestampIso8601:
+      format: date-time
+      type: string
+  securitySchemes:
+    hmac:
+      description: Amazon Signature authorization v4
+      in: header
+      name: Authorization
+      type: apiKey
+      x-amazon-apigateway-authtype: awsSigv4
+externalDocs:
+  description: Amazon Web Services documentation
+  url: https://docs.aws.amazon.com/execute-api/
+info:
+  contact:
+    email: mike.ralphson@gmail.com
+    name: Mike Ralphson
+    url: https://github.com/mermade/aws2openapi
+    x-twitter: PermittedSoc
+  description: The Amazon API Gateway Management API allows you to directly manage
+    runtime aspects of your deployed APIs. To use it, you must explicitly set the
+    SDK's endpoint to point to the endpoint of your deployed API. The endpoint will
+    be of the form https://{api-id}.execute-api.{region}.amazonaws.com/{stage}, or
+    will be the endpoint corresponding to your API's custom domain and base path,
+    if applicable.
+  license:
+    name: Apache 2.0 License
+    url: http://www.apache.org/licenses/
+  termsOfService: https://aws.amazon.com/service-terms/
+  title: AmazonApiGatewayManagementApi
+  version: '2018-11-29'
+  x-apiClientRegistration:
+    url: https://portal.aws.amazon.com/gp/aws/developer/registration/index.html?nc2=h_ct
+  x-apisguru-categories:
+  - cloud
+  x-aws-signingName: execute-api
+  x-logo:
+    backgroundColor: '#FFFFFF'
+    url: https://api.apis.guru/v2/cache/logo/https_twitter.com_awscloud_profile_image.png
+  x-origin:
+  - contentType: application/json
+    converter:
+      url: https://github.com/mermade/aws2openapi
+      version: 1.0.0
+    url: https://raw.githubusercontent.com/aws/aws-sdk-js/master/apis/apigatewaymanagementapi-2018-11-29.normal.json
+    x-apisguru-driver: external
+  x-preferred: true
+  x-providerName: amazonaws.com
+  x-release: v4
+  x-serviceName: apigatewaymanagementapi
+openapi: 3.0.0
+paths:
+  /@connections/{connectionId}:
+    delete:
+      description: Delete the connection with the provided id.
+      operationId: DeleteConnection
+      parameters:
+      - description: ''
+        in: path
+        name: connectionId
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoneException'
+          description: GoneException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LimitExceededException'
+          description: LimitExceededException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForbiddenException'
+          description: ForbiddenException
+    get:
+      description: Get information about the connection with the provided id.
+      operationId: GetConnection
+      parameters:
+      - description: ''
+        in: path
+        name: connectionId
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetConnectionResponse'
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoneException'
+          description: GoneException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LimitExceededException'
+          description: LimitExceededException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForbiddenException'
+          description: ForbiddenException
+    parameters:
+    - $ref: '#/components/parameters/X-Amz-Content-Sha256'
+    - $ref: '#/components/parameters/X-Amz-Date'
+    - $ref: '#/components/parameters/X-Amz-Algorithm'
+    - $ref: '#/components/parameters/X-Amz-Credential'
+    - $ref: '#/components/parameters/X-Amz-Security-Token'
+    - $ref: '#/components/parameters/X-Amz-Signature'
+    - $ref: '#/components/parameters/X-Amz-SignedHeaders'
+    post:
+      description: Sends the provided data to the specified connection.
+      operationId: PostToConnection
+      parameters:
+      - description: The identifier of the connection that a specific client is using.
+        in: path
+        name: connectionId
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                Data:
+                  description: The data to be sent to the client specified by its
+                    connection id.
+                  maxLength: 131072
+                  type: string
+              required:
+              - Data
+              type: object
+        required: true
+      responses:
+        '200':
+          description: Success
+        '480':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoneException'
+          description: GoneException
+        '481':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LimitExceededException'
+          description: LimitExceededException
+        '482':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayloadTooLargeException'
+          description: PayloadTooLargeException
+        '483':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForbiddenException'
+          description: ForbiddenException
+security:
+- hmac: []
+servers:
+- description: The AmazonApiGatewayManagementApi multi-region endpoint
+  url: http://execute-api.{region}.amazonaws.com
+  variables:
+    region:
+      default: us-east-1
+      description: The AWS region
+      enum:
+      - us-east-1
+      - us-east-2
+      - us-west-1
+      - us-west-2
+      - us-gov-west-1
+      - us-gov-east-1
+      - ca-central-1
+      - eu-north-1
+      - eu-west-1
+      - eu-west-2
+      - eu-west-3
+      - eu-central-1
+      - eu-south-1
+      - af-south-1
+      - ap-northeast-1
+      - ap-northeast-2
+      - ap-northeast-3
+      - ap-southeast-1
+      - ap-southeast-2
+      - ap-east-1
+      - ap-south-1
+      - sa-east-1
+      - me-south-1
+- description: The AmazonApiGatewayManagementApi multi-region endpoint
+  url: https://execute-api.{region}.amazonaws.com
+  variables:
+    region:
+      default: us-east-1
+      description: The AWS region
+      enum:
+      - us-east-1
+      - us-east-2
+      - us-west-1
+      - us-west-2
+      - us-gov-west-1
+      - us-gov-east-1
+      - ca-central-1
+      - eu-north-1
+      - eu-west-1
+      - eu-west-2
+      - eu-west-3
+      - eu-central-1
+      - eu-south-1
+      - af-south-1
+      - ap-northeast-1
+      - ap-northeast-2
+      - ap-northeast-3
+      - ap-southeast-1
+      - ap-southeast-2
+      - ap-east-1
+      - ap-south-1
+      - sa-east-1
+      - me-south-1
+- description: The AmazonApiGatewayManagementApi endpoint for China (Beijing) and
+    China (Ningxia)
+  url: http://execute-api.{region}.amazonaws.com.cn
+  variables:
+    region:
+      default: cn-north-1
+      description: The AWS region
+      enum:
+      - cn-north-1
+      - cn-northwest-1
+- description: The AmazonApiGatewayManagementApi endpoint for China (Beijing) and
+    China (Ningxia)
+  url: https://execute-api.{region}.amazonaws.com.cn
+  variables:
+    region:
+      default: cn-north-1
+      description: The AWS region
+      enum:
+      - cn-north-1
+      - cn-northwest-1
